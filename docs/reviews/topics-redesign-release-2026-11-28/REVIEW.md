@@ -17,3 +17,11 @@
 - git diff确认data/topics、data/catalog、原纪念卡绘制服务与scripts/deploy未改变。
 
 本文件创建时提交与生产部署尚在推进；CI编号、公网版本和线上自动复验结果随后附记。这里的无头桌面检查不代表手机、微信、读屏、其他引擎或真实读者测试。
+
+## 正式部署与线上复验完成
+
+应用提交2b9e97a8f13463c2d6738fa7fcee145e5a3fc61f已正常快进推送main。[H5工作流46163105806](https://github.com/webwyb/china-founding-generals/actions/runs/46163105806)的检查与deploy均success；[素材工作流46163105811](https://github.com/webwyb/china-founding-generals/actions/runs/46163105811) success。正式version.json与该SHA、run46163105806、attempt1匹配。
+
+正式HTTPS站又通过独立无头Chrome52项观察，实际覆盖COS资源下的新版专题、资料与年表、已读恢复、更多联读、朱德PNG生成／档案往返及存储异常恢复。17个HTTP入口和1627条规范站点地图地址核对通过，未知专题／人物及未发布的atlas入口均404。证据见ci.json、production/browser.json、production/http.json与七张正式站截图。已查看正式站390px入口截图。
+
+未执行手机、微信真机、相册保存、真实读者或其他浏览器引擎测试。自动化访问不作为自然用户需求证据，未发送反馈邮件。原工作区的时空导览及暂存改动保留，本轮未纳入发布，未修改服务器规则。正式栏目入口为https://shanhe.binnwu.top/topics/。

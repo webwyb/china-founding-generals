@@ -279,3 +279,11 @@ Chrome本地H5首页与微信开发者工具首页已实际观察新品牌和图
 用户要求整体重设计人物专题以减少冗余，随后明确授权提交代码并部署线上。从已核对远程main f4f0ac8建立独立发布副本/private/tmp/shanhe-topics-redesign-release，分支codex/topics-redesign-20261128。仅应用专题布局、交互、字体和测试；原工作区的时空导览、地形数据、atlas路由及接收器改动保留原样，不顺带发布；线上版本不生成尚不存在的atlas入口。
 
 发布副本完整npm run check、52项无头桌面Chrome观察、12项部署回归与离线生产包验证通过。人物事实、肖像、pendingFields及原纪念卡绘制均未改。CI、公网版本和正式站复验结果见reviews/topics-redesign-release-2026-11-28/REVIEW.md后续附记；当前正在提交发布，不在此提前宣称上线。不上传微信小程序，真实手机和读者测试仍由用户执行。
+
+## 人物专题精简改版已上线（最新）
+
+用户明确授权提交代码与部署，本轮独立发布应用2b9e97a8f13463c2d6738fa7fcee145e5a3fc61f。H5工作流46163105806的check与deploy、素材工作流46163105811均success，正式version.json匹配该SHA／run／attempt1。发布副本完整检查、52项无头Chrome、12项部署回归和离线包通过；正式站再次通过52项无头Chrome、17个HTTP入口和1627条站点地图核对。
+
+上线范围仅人物专题展示、交互与字体。原工作区的时空导览、atlas路由、空间资料与接收器改动保留未提交；本轮没有重置原分支、改暂存状态或顺带发布这些内容。发布分支codex/topics-redesign-20261128，工作副本/private/tmp/shanhe-topics-redesign-release。后续涉及其他功能发布时先读取远程最新main，不将原工作区旧分支视为现行生产基线。
+
+正式栏目入口https://shanhe.binnwu.top/topics/，证据统一在reviews/topics-redesign-release-2026-11-28/。无新增真机或真实读者结论，不上传微信小程序。后续仅文档归档提交不改变正式应用SHA。
