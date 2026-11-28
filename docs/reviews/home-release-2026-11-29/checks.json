@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "scope": "Home page and portrait-wall UI only. Unpublished atlas routes, terrain data, dependencies and receiver changes excluded.",
+  "base": "3981e66beb9f893d7f7a4f8444b9027c1aa522a4",
+  "fullCheck": 0,
+  "homeBrowserObservations": 30,
+  "topicBrowserObservations": 52,
+  "deploymentTests": 12,
+  "nativePackageBytes": 1624060,
+  "sourceSha256": {
+    "src/components/PortraitWall.tsx": "a03aa07c8e4277a0bea7a733ce162fdcde7c51452f8f5cf489f0ee5de4621c90",
+    "src/components/PortraitWall.weapp.tsx": "a047426ad3b5459400aaa8efbd8d277e62e8d6a05161aab965f57378a5a94adc",
+    "src/pages/index/home.scss": "ca68f4d0225bca261602b7aecdb6f3d344c9010ba63d4898f65e4771f449eb0a",
+    "src/pages/index/index.tsx": "211863872c81ac3b90a3555a244928525b210ef66befa070e9ed26d35fd3237f",
+    "src/data/portraitWall.ts": "bff5f549f96369827c147331182731da35f0aee5d6f1e79d2ac6da2dc88f84fb",
+    "src/data/homeStory.ts": "253ac957b643626a4c9aa64d3ef5b6cd22e089aa2013b84402d6037804338f78",
+    "src/data/featured.ts": "66639020e2af2b6b8bc8cf162fbfab36413503b98e2dc3444657a30cfadb79f3",
+    "src/components/Shell.tsx": "bea3c8a824db624ba6855d60d981b6944a3d78797f67f5365087917cd30628f5",
+    "src/app.scss": "5659fdfb42158c245b6a2420f475ac88b1d5db8328add34c68492a12009afcc6",
+    "src/assets/fonts/shanhe-serif.woff2": "d31cea30773c446b38d49b0036fa37f263c8ad07e2082a083331d23c247ff243",
+    "scripts/test_home_browser.mjs": "84e03f8cc7c999f4b6de03c1ed26f0dc600d67a430c6909f6b33595aeea4b3f5"
+  },
+  "historicalStoryUnchanged": true,
+  "method": "Local release checkout with isolated headless desktop Chrome. No physical device or production acceptance yet."
+}

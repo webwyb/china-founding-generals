@@ -75,7 +75,7 @@ function About({ close }: { close: () => void }) {
   </Dialog>
 }
 
-export default function Shell({ children, active = 'index', fixedActions = false }: PropsWithChildren<{ active?: string; fixedActions?: boolean }>) {
+export default function Shell({ children, active = 'index', fixedActions = false, showTagline = true }: PropsWithChildren<{ active?: string; fixedActions?: boolean; showTagline?: boolean }>) {
   const pending = useSyncExternalStore(subscribeNavigation, navigationPending, () => false)
   const [about, setAbout] = useState(false)
   const home = () => openPage('index')
@@ -94,7 +94,7 @@ export default function Shell({ children, active = 'index', fixedActions = false
           <Button href='/topics/' className={`nav-item ${active === 'topics' ? 'active' : ''}`} aria-current={active === 'topics' ? 'page' : undefined} onClick={() => openPage('topics')}>人物专题</Button>
           <Button href='/about/' className='nav-item nav-about' onClick={() => setAbout(true)}>关于纪念馆</Button>
         </View>
-        <Text className='header-date'>{BRAND_TAGLINE}</Text>
+        {showTagline && <Text className='header-date'>{BRAND_TAGLINE}</Text>}
       </View>
     </View>
     {children}

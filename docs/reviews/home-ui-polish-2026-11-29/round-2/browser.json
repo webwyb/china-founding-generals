@@ -1,0 +1,178 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-28T16:51:41.563Z",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.38",
+    "revision": "@bd978cc8489e498e709a40f55b1037e521b5a22d",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "method": "Isolated desktop headless Chrome via CDP: real DOM/layout/animation, pointer and keyboard input, application routing; narrow viewports, reduced motion and touch are emulations. No mobile hardware, WeChat, screen reader, reader study or production deployment.",
+  "notes": [
+    {
+      "check": "响应式真实页面，30位肖像等比显示、两专题与六地域入口，实际交错动画",
+      "layout": {
+        "width": 320,
+        "body": 320,
+        "scroll": 320,
+        "h1": 1,
+        "columns": 3,
+        "unique": 30,
+        "canonical": 30,
+        "clones": true,
+        "images": true,
+        "topics": 2,
+        "origins": 6,
+        "height": 360,
+        "cta": 356.484375
+      }
+    },
+    {
+      "check": "响应式真实页面，30位肖像等比显示、两专题与六地域入口，实际交错动画",
+      "layout": {
+        "width": 390,
+        "body": 390,
+        "scroll": 390,
+        "h1": 1,
+        "columns": 3,
+        "unique": 30,
+        "canonical": 30,
+        "clones": true,
+        "images": true,
+        "topics": 2,
+        "origins": 6,
+        "height": 360,
+        "cta": 368.765625
+      }
+    },
+    {
+      "check": "响应式真实页面，30位肖像等比显示、两专题与六地域入口，实际交错动画",
+      "layout": {
+        "width": 768,
+        "body": 768,
+        "scroll": 768,
+        "h1": 1,
+        "columns": 4,
+        "unique": 30,
+        "canonical": 30,
+        "clones": true,
+        "images": true,
+        "topics": 2,
+        "origins": 6,
+        "height": 576,
+        "cta": 604.828125
+      }
+    },
+    {
+      "check": "响应式真实页面，30位肖像等比显示、两专题与六地域入口，实际交错动画",
+      "layout": {
+        "width": 1440,
+        "body": 1440,
+        "scroll": 1440,
+        "h1": 1,
+        "columns": 6,
+        "unique": 30,
+        "canonical": 30,
+        "clones": true,
+        "images": true,
+        "topics": 2,
+        "origins": 6,
+        "height": 576,
+        "cta": 608.3125
+      }
+    },
+    {
+      "check": "844px高手机尺寸：人物墙和控制完整可见，默认人物摘要不重复出现，保持单击进入档案",
+      "compact": {
+        "wallBottom": 831.046875,
+        "storyTop": 857.046875,
+        "control": 453.453125
+      }
+    },
+    {
+      "check": "真实鼠标点击暂停与恢复，指针仍在44px控制按钮上时实际位移恢复，状态与图标一致",
+      "control": {
+        "x": 1316,
+        "y": 153,
+        "width": 88,
+        "height": 44
+      }
+    },
+    {
+      "check": "真实鼠标悬停暂停、更新简介且不挤动布局，屏幕坐标点击正确进入人物档案",
+      "hoverTarget": {
+        "x": 616.5859375,
+        "y": 497.88294982910156,
+        "path": "/people/xuhaidong/",
+        "name": "徐海东",
+        "top": 677
+      }
+    },
+    {
+      "check": "真实Tab进入静态墙，30个原始链接均可依次阅读，重复链接不进Tab顺序，末项自动滚入视野",
+      "focus": {
+        "class": "portrait-wall-person",
+        "top": 187,
+        "bottom": 386.71875,
+        "vtop": 183,
+        "vbottom": 759,
+        "static": "true"
+      },
+      "lastFocus": {
+        "name": "丁荣昌",
+        "copy": "false",
+        "top": 561.8125,
+        "bottom": 758.515625,
+        "vtop": 183,
+        "vbottom": 759
+      }
+    },
+    {
+      "check": "模拟系统减少动态效果：实时切换静态、重复组隐藏、按钮明确标示，肖像可滚动阅读"
+    },
+    {
+      "check": "实际滚动离开人物墙暂停，回到首屏恢复，页面可以正常滚动"
+    },
+    {
+      "check": "切换隔离Chrome的实际标签页：后台停止位移，返回恢复"
+    },
+    {
+      "check": "Chrome触点滑动后页面实际滚动且人物墙保持暂停；不代表真机触摸验证"
+    },
+    {
+      "check": "首页入口实际导航可达",
+      "selector": ".home-flow-enter",
+      "path": "/generals/"
+    },
+    {
+      "check": "首页入口实际导航可达",
+      "selector": ".home-story-copy .text-link",
+      "path": "/people/lizhen/"
+    },
+    {
+      "check": "首页入口实际导航可达",
+      "selector": ".home-reading .topic-link",
+      "path": "/topics/marshals/"
+    },
+    {
+      "check": "首页入口实际导航可达",
+      "selector": ".home-flow-atlas",
+      "path": "/atlas/"
+    },
+    {
+      "check": "家乡入口实际进入对应地域筛选，结果标题与所选地域一致",
+      "province": "/generals/?province=%E6%B1%9F%E8%A5%BF"
+    },
+    {
+      "check": "实际关闭页面JavaScript后，预渲染提供30人静态可滚动选辑与原生档案链接，不出现无效播放控件",
+      "fallback": {
+        "unique": 30,
+        "duplicatesHidden": true,
+        "animations": true,
+        "controlHidden": true
+      }
+    }
+  ],
+  "exceptions": []
+}

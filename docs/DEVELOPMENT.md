@@ -112,3 +112,9 @@ node scripts/python.mjs scripts/build_design_font.py
 ## 专题精简改版
 
 src/pages/topics/index.tsx保留专题编辑数据，呈现上直接进入正文；每段来源按URL合并并保留段落定位，年表仍可展开。更多、阅读记录和专题说明沿用原生details／summary与微信Disclosure适配。scripts/test_topics_browser.mjs默认输出reviews/topics-redesign-release-2026-11-28，可用SHANHE_TOPICS_REVIEW调整。该脚本用独立临时Chrome与端口，不操作用户标签页；具体范围见发布验收，不代表手机或读者测试。
+
+## 2026-11-29 首页人物墙
+
+样式在src/pages/index/home.scss，由app.scss统一引入；H5使用PortraitWall.tsx，小程序只保留静态兼容组件。portraitWall.ts从现有目录固定选取五种军衔各六位，不表示排名；homeStory.ts共享李贞原有正文，避免小程序首页直接引入原图。浏览器布局阶段处理尺寸与焦点，SSR退回普通effect；CSS负责持续位移，不逐帧更新React。
+
+构建后执行node scripts/test_home_browser.mjs，默认证据为docs/reviews/home-release-2026-11-29/local/；SHANHE_HOME_REVIEW可指定目录，SHANHE_HOME_ORIGIN=https://shanhe.binnwu.top可对正式HTTPS站进行隔离浏览器复验。浏览器为新的临时用户目录，不操作用户浏览器；触点和窄视口只是桌面模拟。完整检查仍用npm run check，发布范围以本轮发布验收为准。

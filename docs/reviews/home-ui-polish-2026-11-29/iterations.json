@@ -1,0 +1,23 @@
+[
+  {
+    "round": 1,
+    "fingerprint": "320ec60d9205c2c5ee91f628144c1f6086bfc7497735d3d2ca7786b0462e9e68",
+    "observations": 17,
+    "screenshots": 11,
+    "browser": "Chrome/158.0.8127.38"
+  },
+  {
+    "round": 2,
+    "fingerprint": "028423bde375918d0106efdee8409c488824b0917bc24d1f877ae4b733c49491",
+    "observations": 18,
+    "screenshots": 12,
+    "browser": "Chrome/158.0.8127.38"
+  },
+  {
+    "round": 3,
+    "fingerprint": "0e42bb119019f5349e12e9dcffa0c71579d6f96dfa908563c87034281baf7c79",
+    "observations": 30,
+    "screenshots": 16,
+    "browser": "Chrome/158.0.8127.38"
+  }
+]

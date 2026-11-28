@@ -1,0 +1,9 @@
+{
+  "src/components/PortraitWall.tsx": "cd3e3549c368e9e2a44548105fbb89248d01d812994669962cb7326fb69d43e2",
+  "src/components/PortraitWall.weapp.tsx": "a047426ad3b5459400aaa8efbd8d277e62e8d6a05161aab965f57378a5a94adc",
+  "src/pages/index/home.scss": "5b7332710146aa70c21aa9317ef94542ab50126f6b11341c1740850b9a11d737",
+  "src/pages/index/index.tsx": "1d5a66bf7a4cf42c9b293963d948a159ec0d9fcb556beddb46f2933daca6508a",
+  "fingerprint": "ce68daa9b09eb9efda8555ef63d152566c03c33ab88a472982857ed0a81de5f6",
+  "builtHome": "fa4584f79edbd542ffbf0b19b54530895dfed9c5cb0c8e1353c21a8eb9a56c25",
+  "uiFingerprint": "028423bde375918d0106efdee8409c488824b0917bc24d1f877ae4b733c49491"
+}

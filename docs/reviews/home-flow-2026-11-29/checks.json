@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-29T00:44:06.878275+08:00",
+  "checks": [
+    {
+      "command": "npm run check",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/test_home_browser.mjs",
+      "exitCode": 0,
+      "observations": 17
+    },
+    {
+      "command": "SHANHE_TOPICS_REVIEW=docs/reviews/home-flow-2026-11-29/topics-regression node scripts/test_topics_browser.mjs",
+      "exitCode": 0,
+      "observations": 52
+    },
+    {
+      "command": "npm run validate:seo:http",
+      "exitCode": 0,
+      "httpEntrances": 19
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "sourceSha256": {
+    "src/pages/index/index.tsx": "1d5a66bf7a4cf42c9b293963d948a159ec0d9fcb556beddb46f2933daca6508a",
+    "src/pages/index/home.scss": "b8520622ff7f9bb7b87fb7dc2239ef1f0903573c4f507d6528c06f2b561977ff",
+    "src/components/PortraitWall.tsx": "42b1235ff46e63fcd61d8c182cae9f08040cd4ef88b7151604d0bd706a8da923",
+    "src/components/PortraitWall.weapp.tsx": "bb630e5bc5764875456d2a60d7149747db48966fab9ffd83379acd48b508b83b",
+    "src/data/portraitWall.ts": "bff5f549f96369827c147331182731da35f0aee5d6f1e79d2ac6da2dc88f84fb",
+    "src/data/homeStory.ts": "253ac957b643626a4c9aa64d3ef5b6cd22e089aa2013b84402d6037804338f78",
+    "src/data/featured.ts": "66639020e2af2b6b8bc8cf162fbfab36413503b98e2dc3444657a30cfadb79f3",
+    "src/components/Shell.tsx": "ca928299cebeff82e7d611100a2db83f7a2aad53d5e29f83f9e7d366c7119913",
+    "src/app.scss": "49b21d66a31d795e80739de50a8671d5796ce6ee9095eb291d21c599557001a7",
+    "src/assets/fonts/shanhe-serif.woff2": "a08d0e3c70ba69df1e10aa68c8874543aabf6ba347f09f151e728fa1fcb10c6e",
+    "data/design/font.json": "a4d91e23f81ee787715cc321d55dd41976adbd677c058738cb187f42be9427af",
+    "scripts/test_home_browser.mjs": "b4082a95f8680e38d1a543dcd1ad3d8a5bce404727ce0425d11b2ff774d6c7d9"
+  },
+  "builtHomeSha256": "b1e0364a0760ebb1b42401206d28a12bcd8b92ff8c8abe5dd6efdbfa6499e8c6",
+  "preview": "http://127.0.0.1:5173/",
+  "historicalStoryUnchanged": true,
+  "productionDeployment": false,
+  "gitCommit": false,
+  "scope": "Local H5/PC production build in isolated desktop headless Chrome; narrow viewports, reduced motion and touch inputs emulated. Native build compatibility only. No phone/WeChat hardware, screen reader, other engines, reader study or online acceptance."
+}

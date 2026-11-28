@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-29T01:06:17.376634+08:00",
+  "rounds": [
+    {
+      "round": 1,
+      "fingerprint": "320ec60d9205c2c5ee91f628144c1f6086bfc7497735d3d2ca7786b0462e9e68",
+      "observations": 17,
+      "screenshots": 11,
+      "browser": "Chrome/158.0.8127.38"
+    },
+    {
+      "round": 2,
+      "fingerprint": "028423bde375918d0106efdee8409c488824b0917bc24d1f877ae4b733c49491",
+      "observations": 18,
+      "screenshots": 12,
+      "browser": "Chrome/158.0.8127.38"
+    },
+    {
+      "round": 3,
+      "fingerprint": "0e42bb119019f5349e12e9dcffa0c71579d6f96dfa908563c87034281baf7c79",
+      "observations": 30,
+      "screenshots": 16,
+      "browser": "Chrome/158.0.8127.38"
+    }
+  ],
+  "checks": [
+    {
+      "command": "npm run check",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/test_home_browser.mjs",
+      "exitCode": 0,
+      "observations": 30
+    },
+    {
+      "command": "SHANHE_TOPICS_REVIEW=docs/reviews/home-ui-polish-2026-11-29/topics-regression node scripts/test_topics_browser.mjs",
+      "exitCode": 0,
+      "observations": 52
+    },
+    {
+      "command": "npm run validate:seo:http",
+      "exitCode": 0,
+      "entrances": 19
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "sourceSha256": {
+    "src/components/PortraitWall.tsx": "a03aa07c8e4277a0bea7a733ce162fdcde7c51452f8f5cf489f0ee5de4621c90",
+    "src/components/PortraitWall.weapp.tsx": "a047426ad3b5459400aaa8efbd8d277e62e8d6a05161aab965f57378a5a94adc",
+    "src/pages/index/home.scss": "ca68f4d0225bca261602b7aecdb6f3d344c9010ba63d4898f65e4771f449eb0a",
+    "src/pages/index/index.tsx": "1d5a66bf7a4cf42c9b293963d948a159ec0d9fcb556beddb46f2933daca6508a",
+    "scripts/test_home_browser.mjs": "aa4a2a18460fb2e50880321b072aad1cd1a165294224ef1498c05782581a19fc",
+    "src/assets/fonts/shanhe-serif.woff2": "081885bda5ea8e90fff45a89db862391d59ecadae6d21fb3cb48bb0e8f9632a3",
+    "data/design/font.json": "35652bbd88c2cd4f7f6b50a1b4641bb0e9335d5464f94aa4089ebd4779eef5d6"
+  },
+  "builtHomeSha256": "185a9e61ff92c3c4676b6b54494e2bd0db715aa77f66bda752a7e4f685941958",
+  "preview": "http://127.0.0.1:5173/",
+  "nativePackageBytes": 1642828,
+  "gitCommit": false,
+  "productionDeployment": false,
+  "scope": "Local H5/PC production build, isolated desktop headless Chrome. Narrow viewports, reduced motion and touch inputs are emulated. Native compilation only; no phone/WeChat hardware, screen reader, other engines, reader study or production acceptance."
+}

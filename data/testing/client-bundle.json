@@ -17,57 +17,57 @@
       "gzipBytes": 1269
     },
     {
-      "name": "app.afc13765.js",
+      "name": "app.823dbe4a.js",
       "bytes": 32944,
-      "gzipBytes": 5606
+      "gzipBytes": 5600
     },
     {
-      "name": "common.b2bd1efc.js",
-      "bytes": 870273,
-      "gzipBytes": 121070
+      "name": "common.5762aece.js",
+      "bytes": 870841,
+      "gzipBytes": 120567
     },
     {
-      "name": "index.59473d94.js",
-      "bytes": 15445,
-      "gzipBytes": 4564
-    },
-    {
-      "name": "index.8d1c2251.js",
-      "bytes": 1811,
-      "gzipBytes": 780
-    },
-    {
-      "name": "index.9a390035.js",
-      "bytes": 9429,
-      "gzipBytes": 2949
-    },
-    {
-      "name": "index.a2e947f4.js",
-      "bytes": 7764,
-      "gzipBytes": 2319
-    },
-    {
-      "name": "index.a5d3cca5.js",
-      "bytes": 14481,
-      "gzipBytes": 4371
-    },
-    {
-      "name": "index.c594abe3.js",
+      "name": "index.1ae2ba8e.js",
       "bytes": 14348,
-      "gzipBytes": 4655
+      "gzipBytes": 4654
     },
     {
-      "name": "index.f2dcf0a3.js",
-      "bytes": 11978,
-      "gzipBytes": 3989
+      "name": "index.1d9e3651.js",
+      "bytes": 15445,
+      "gzipBytes": 4565
     },
     {
-      "name": "vendors.e3fee1b0.js",
+      "name": "index.76196445.js",
+      "bytes": 11030,
+      "gzipBytes": 3781
+    },
+    {
+      "name": "index.d64e4e05.js",
+      "bytes": 9429,
+      "gzipBytes": 2944
+    },
+    {
+      "name": "index.d912ffbe.js",
+      "bytes": 1816,
+      "gzipBytes": 778
+    },
+    {
+      "name": "index.dce5e130.js",
+      "bytes": 14482,
+      "gzipBytes": 4369
+    },
+    {
+      "name": "index.dead90fa.js",
+      "bytes": 11983,
+      "gzipBytes": 3992
+    },
+    {
+      "name": "vendors.94883dee.js",
       "bytes": 307756,
-      "gzipBytes": 99197
+      "gzipBytes": 99198
     }
   ],
-  "totalBytes": 1422418,
-  "totalGzipBytes": 294136,
+  "totalBytes": 1426263,
+  "totalGzipBytes": 295084,
   "method": "Production JavaScript bytes and gzip sizes, excluding separately loaded profile/search JSON; size budgets only, not browser timing."
 }

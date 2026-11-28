@@ -1,0 +1,179 @@
+{
+  "status": "passed",
+  "base": "http://127.0.0.1:5173",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 35880,
+      "sha256": "b1e0364a0760ebb1b42401206d28a12bcd8b92ff8c8abe5dd6efdbfa6499e8c6",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/generals/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 31359,
+      "sha256": "9c35f29a6529fa82d9d51c45749f2e33f8c950c2ed2ef8d556985723e0090a4b",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/people/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 224520,
+      "sha256": "a900971b7554b63da9d288b2bdf21589584884197e4541d8fc5696296886ca8b",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 11784,
+      "sha256": "8968351c51303d8cdde670ed1826a147343638e3513dba45b4d2aedf59487efa",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/atlas/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 27116,
+      "sha256": "640e261cb61863c1a643e8b1a7ebc1f3b7db2103032bb5e0c84413032bce24fe",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/people/suyu/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 32643,
+      "sha256": "db1e1280d3824613defbc1e7ae3f9d91adf3eb48a11c9c7d8c66d7a31a60524f",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/people/p0262/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 28935,
+      "sha256": "c452c469fcf13e8b402d1b990ef038298d3c824b043e6327132dfb82af0c7e69",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/card/?id=lizhen",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 5259,
+      "sha256": "329205ad5ff6a8a2deb2573d58f915af30228e1cf28edf6a46424162cc561718",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/topics/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 11463,
+      "sha256": "4376f8a28fdb17962f89a399ce7c10dbbb3134af230de7cc0015b6d223e2d75a",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/topics/early-lives/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 21209,
+      "sha256": "338f9aec927b5ad57007eaff375dc92796e657c45f99070550f8b8e424683c8f",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/topics/marshals/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 77412,
+      "sha256": "de738dbdc1e3a1f98d2a7dcf4c6fca9bfe4272f2cce29e8058544d67c150b11f",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/topics/military-schools/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 21676,
+      "sha256": "3e891b6d107a3122816dcc29c8a3891b5a608712af1b82d8a919b7be9511ad32",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/topics/public-service/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 21451,
+      "sha256": "7cf6d1a96b7ada37a0ffe6106ac0ce99264f571dcbcb09fa0d87c540b930c350",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/topics/reunions/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 21146,
+      "sha256": "18c6f8537f5dabc756849c7cfd9f454504bec19e68e36444ed4ebbf4e7187eb7",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/topics/shanghai/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 44899,
+      "sha256": "c99f2dd80f9edef81b8cd08b7895dacc7f350fca65a30052c61f4f14036e25dd",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/topics/specialists/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 21357,
+      "sha256": "210deee22904aaf23a5ea45952b6b569dbf5f97619cdd4df1729edb3c14f1daa",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/topics/supply/",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 21233,
+      "sha256": "d2a997703696b4f4fc9bd0f2d346223893bf99f3a248146a1facd2e182fea90e",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 71,
+      "sha256": "f65f72b52645f67d44f34560a902c4f9d0f150691f5833e9e84004c8a5a4b798",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "bytes": 104324,
+      "sha256": "2beed0da6ccd147e17ee2992eeec7ccc56db872414ccde0ed0b6814b8c89e9cb",
+      "userAndCrawlerResponsesEqual": true,
+      "matchesBuiltFile": true
+    }
+  ],
+  "unknownProfileStatus": 404,
+  "method": "Raw HTTP against local static preview, no JavaScript or browser. User-agent label comparison is not a real Googlebot crawl. No production request or search-engine submission."
+}
