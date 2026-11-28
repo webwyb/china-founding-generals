@@ -290,3 +290,7 @@ Git恢复验证已通过：暂存树导出的1873个文件逐个哈希匹配，�
 ### 2026-11-28 整合发布副本
 
 用户明确代理只需完成自动化测试，真实测试由用户执行。合并线上bef1dec后，在独立worktree验收全部八篇专题与本轮总览，完整npm run check、55项无头Chrome观察、12项部署回归和生产式离线解包通过。没有包含原目录并行的同年／空间阅读改动；不修改它们。详见docs/reviews/marshals-deployment-2026-11-28/REVIEW.md；真机及读者状态仍为待用户执行。
+
+### 2026-11-28 正式发布与线上自动复验
+
+应用261aed7已部署，H5工作流46157953970的check与deploy、素材工作流46157953956均success，正式version.json SHA／run／attempt匹配。正式HTTPS站再次通过独立无头Chrome55项观察、16个HTTP入口和1627条站点地图核对；未知专题／人物404，COS资源下朱德纪念卡PNG实际生成。证据见docs/reviews/marshals-deployment-2026-11-28/production/与ci.json。真实手机、相册保存、微信实扫和12人访谈由用户执行，仍未计为通过。

@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-28T15:13:40.945976+00:00",
+  "origin": "https://shanhe.binnwu.top",
+  "version": {
+    "sha": "261aed78d9aba81293c151f5b75ef8d5ebb5b589",
+    "run": "46157953970",
+    "attempt": "1"
+  },
+  "httpRoutes": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/topics/",
+      "status": 200
+    },
+    {
+      "path": "/generals/",
+      "status": 200
+    },
+    {
+      "path": "/people/zhude/",
+      "status": 200
+    },
+    {
+      "path": "/people/p0002/",
+      "status": 200
+    },
+    {
+      "path": "/people/p0003/",
+      "status": 200
+    },
+    {
+      "path": "/topics/early-lives/",
+      "status": 200,
+      "entries": 3
+    },
+    {
+      "path": "/topics/marshals/",
+      "status": 200,
+      "entries": 10
+    },
+    {
+      "path": "/topics/military-schools/",
+      "status": 200,
+      "entries": 3
+    },
+    {
+      "path": "/topics/public-service/",
+      "status": 200,
+      "entries": 3
+    },
+    {
+      "path": "/topics/reunions/",
+      "status": 200,
+      "entries": 3
+    },
+    {
+      "path": "/topics/shanghai/",
+      "status": 200,
+      "entries": 10
+    },
+    {
+      "path": "/topics/specialists/",
+      "status": 200,
+      "entries": 3
+    },
+    {
+      "path": "/topics/supply/",
+      "status": 200,
+      "entries": 3
+    },
+    {
+      "path": "/topics/does-not-exist/",
+      "status": 404
+    },
+    {
+      "path": "/people/does-not-exist/",
+      "status": 404
+    }
+  ],
+  "sitemapUrls": 1627,
+  "method": "Verified HTTPS responses, source HTML entry anchors, canonical sitemap and unknown-route 404. Does not replace browser, mobile device or reader study."
+}
