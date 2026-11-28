@@ -108,3 +108,7 @@ node scripts/python.mjs scripts/build_design_font.py
 
 无头Chrome验收脚本会检查总览、继续入口、人物目录、纪念卡和存储异常，默认输出整合验收docs/reviews/marshals-deployment-2026-11-28/；可通过SHANHE_TOPICS_REVIEW指定新目录。浏览器版本与实际范围记录在该目录browser.json，不覆盖旧的data/testing/topics-browser.json与2026-11-18截图。该脚本不进行真机或真实读者测试。
 `node scripts/test_topics_browser.mjs` 使用独立的临时Chrome配置和本机临时端口加载 `dist/h5`，检查桌面和窄屏排版、阅读位置、鼠标与键盘操作。默认使用macOS Chrome，可用 `SHANHE_CHROME` 指定其他已安装的Chrome。测试结束后自动关闭临时服务和浏览器。本轮记录见 `QA.md`，读者验证计划见 `NEXT_PHASE.md`。
+
+## 专题精简改版
+
+src/pages/topics/index.tsx保留专题编辑数据，呈现上直接进入正文；每段来源按URL合并并保留段落定位，年表仍可展开。更多、阅读记录和专题说明沿用原生details／summary与微信Disclosure适配。scripts/test_topics_browser.mjs默认输出reviews/topics-redesign-release-2026-11-28，可用SHANHE_TOPICS_REVIEW调整。该脚本用独立临时Chrome与端口，不操作用户标签页；具体范围见发布验收，不代表手机或读者测试。

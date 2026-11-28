@@ -17,14 +17,14 @@ export function FeaturedTopic() {
   const topic = featuredTopic
   return <Button className='topic-feature' href={topicPath(topic.id)} onClick={() => openPage('topics', `id=${topic.id}`)} aria-label={`阅读专题：${topic.title}`}>
     <View className='topic-feature-copy'>
-      <Text className='topic-feature-kicker'>本期选读</Text>
+      <Text className='topic-link-meta'>{topic.entries.length}位人物 · 约{topic.readMinutes}分钟</Text>
       <Heading2 className='topic-feature-title serif'>{topic.title}</Heading2>
       <Text className='topic-feature-description'>{topic.subtitle}</Text>
       <Text className='topic-feature-action'>开始阅读<Icon name='arrow' /></Text>
     </View>
     <View className='topic-feature-portraits'>{topic.entries.slice(0, 3).map(entry => {
       const person = people.find(item => item.id === entry.archiveId)
-      return person && <View key={entry.id} className='topic-feature-figure'><Portrait className='topic-feature-photo' src={person.portrait} name={person.name} eager /><Text className='topic-feature-caption serif'>{person.name}</Text></View>
+      return person && <View key={entry.id} className='topic-feature-figure'><Portrait className='topic-feature-photo' src={person.portrait} name={person.name} eager /></View>
     })}</View>
   </Button>
 }

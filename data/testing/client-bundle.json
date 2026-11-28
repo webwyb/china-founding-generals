@@ -17,49 +17,49 @@
       "gzipBytes": 1269
     },
     {
-      "name": "app.329cc5b2.js",
+      "name": "app.afc13765.js",
       "bytes": 32944,
-      "gzipBytes": 5605
+      "gzipBytes": 5606
     },
     {
-      "name": "common.7413a31d.js",
-      "bytes": 870293,
-      "gzipBytes": 121088
+      "name": "common.b2bd1efc.js",
+      "bytes": 870273,
+      "gzipBytes": 121070
     },
     {
-      "name": "index.469041f6.js",
+      "name": "index.59473d94.js",
+      "bytes": 15445,
+      "gzipBytes": 4564
+    },
+    {
+      "name": "index.8d1c2251.js",
       "bytes": 1811,
       "gzipBytes": 780
     },
     {
-      "name": "index.4b64f235.js",
-      "bytes": 14348,
-      "gzipBytes": 4655
-    },
-    {
-      "name": "index.4e55b5b8.js",
-      "bytes": 7764,
-      "gzipBytes": 2319
-    },
-    {
-      "name": "index.5698a989.js",
-      "bytes": 11978,
-      "gzipBytes": 3989
-    },
-    {
-      "name": "index.8531cad4.js",
+      "name": "index.9a390035.js",
       "bytes": 9429,
       "gzipBytes": 2949
     },
     {
-      "name": "index.ae87fa6e.js",
-      "bytes": 18903,
-      "gzipBytes": 5307
+      "name": "index.a2e947f4.js",
+      "bytes": 7764,
+      "gzipBytes": 2319
     },
     {
-      "name": "index.cbab50ac.js",
-      "bytes": 15445,
-      "gzipBytes": 4565
+      "name": "index.a5d3cca5.js",
+      "bytes": 14481,
+      "gzipBytes": 4371
+    },
+    {
+      "name": "index.c594abe3.js",
+      "bytes": 14348,
+      "gzipBytes": 4655
+    },
+    {
+      "name": "index.f2dcf0a3.js",
+      "bytes": 11978,
+      "gzipBytes": 3989
     },
     {
       "name": "vendors.e3fee1b0.js",
@@ -67,7 +67,7 @@
       "gzipBytes": 99197
     }
   ],
-  "totalBytes": 1426860,
-  "totalGzipBytes": 295090,
+  "totalBytes": 1422418,
+  "totalGzipBytes": 294136,
   "method": "Production JavaScript bytes and gzip sizes, excluding separately loaded profile/search JSON; size budgets only, not browser timing."
 }

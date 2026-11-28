@@ -25,3 +25,5 @@ view, text, button, input, image { box-sizing: border-box; }
 .platform-weapp .primary-button[disabled] { color: #fff; }
 
 .platform-weapp .topic-references.is-closed .topic-reference-list { display: none; }
+
+.platform-weapp .topic-more.is-closed .topic-more-content, .platform-weapp .topic-about.is-closed .topic-about-content, .platform-weapp .topic-reading-records.is-closed .topic-record-content { display: none; }
