@@ -19,3 +19,19 @@
 - 原始故事逐字一致，data/catalog、data/topics、package与发布接收器无改动。源码指纹见checks.json，具体交互见local/browser.json与local/topics/browser.json。
 
 上述为独立桌面Chrome与本地发布包，不代表手机、微信、读屏、其他引擎或真实读者。提交、CI编号和正式站复验将在完成后附记。
+
+## 正式发布与线上复验完成
+
+应用提交 [743608bac66cd0e6a339be68b4a428b832294d88](https://github.com/webwyb/china-founding-generals/commit/743608bac66cd0e6a339be68b4a428b832294d88) 已正常快进推送main。[H5工作流46169824249](https://github.com/webwyb/china-founding-generals/actions/runs/46169824249)的check和deploy均success，[素材工作流46169824293](https://github.com/webwyb/china-founding-generals/actions/runs/46169824293)的sync为success。正式version.json与应用SHA、run46169824249、attempt1完全匹配。
+
+正式HTTPS站完成独立无头桌面Chrome30项首页观察及52项专题回归，均未捕获异常；手机宽度和桌面截图已复核，包含实际COS资源、人物墙暂停／继续／静态滚轮、跨列焦点、人物档案、阅读记录、出处、更多与朱德纪念卡PNG。模拟减少动态效果、触点和缺失API仍按桌面模拟记录，不记为真机。原生邮件反馈没有发送。
+
+原始HTTPS另验证19个入口、1627条站点地图、未知人物／专题和未发布atlas的404。30位首页真实肖像从正式HTML中的COS地址逐一下载，SHA-256与发布源文件逐字节一致；正式字体字节哈希与678,608字节源文件一致，CORS允许正式域名。复验前后版本保持同一应用提交，未把HTTP200当作搜索收录。
+
+汇总见 [生产验收](production/checks.json)，细节见 [首页浏览器](production/home/browser.json)、[专题浏览器](production/topics/browser.json)、[HTTPS及COS哈希](production/http.json)和 [CI](ci.json)。首页可使用环境变量SHANHE_HOME_ORIGIN和SHANHE_HOME_REVIEW重新对正式站运行；本轮固定版本的原始HTTPS及专题浏览器复验脚本保存在production/，不改服务器内容。
+
+GitHub连接器的写接口返回集成权限403，HTTPS Git没有配置用户名凭据；最终使用项目已有SSH身份正常快进推送，未关闭主机校验、未新增凭据或改动服务器配置。原工作区分支、暂存状态和时空导览开发保留。
+
+正式入口为 [https://shanhe.binnwu.top/](https://shanhe.binnwu.top/)。未新增手机、微信真机、相册保存、读屏、其他引擎或真实读者验证；自动化访问不作为自然用户需求证据。
+
+补充图片就绪复核：首屏刚打开的自动截图中存在尚未完成的图片请求，因此另用新的隔离Chrome实际等待可见肖像解码，再滚动检查全部30个原始人物链接。所有照片均有自然像素、未落入失败占位，Shanhe Serif实际loaded；已查看补拍的home-loaded-1440.png与home-loaded-390.png。此样本在字体就绪后约515ms内可见图片完成，仅为本次观察，不作为冷网性能或LCP基准。详见production/home/images-browser.json，保留原先瞬时截图与补充截图，不将仍在加载的画面误写成图片缺失。

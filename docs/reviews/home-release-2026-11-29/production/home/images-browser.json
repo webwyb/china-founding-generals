@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "origin": "https://shanhe.binnwu.top",
+  "initialVisible": 21,
+  "initialPending": [
+    {
+      "name": "朱德历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    },
+    {
+      "name": "徐海东历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    },
+    {
+      "name": "萧克历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    },
+    {
+      "name": "贺龙历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    },
+    {
+      "name": "粟裕历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    },
+    {
+      "name": "陈奇涵历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    },
+    {
+      "name": "刘伯承历史肖像",
+      "complete": false,
+      "width": 500,
+      "source": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/b274f0450918e9b9312075e2c24f2b4aba5eb982010ee2f2bdf47bda540c992c/p0004.jpg"
+    },
+    {
+      "name": "王树声历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    },
+    {
+      "name": "李克农历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    },
+    {
+      "name": "王近山历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    },
+    {
+      "name": "王必成历史肖像",
+      "complete": false,
+      "width": 0,
+      "source": ""
+    }
+  ],
+  "visibleReadyAfterMs": 515,
+  "verifiedCanonicalImages": 30,
+  "fonts": [
+    {
+      "family": "weui",
+      "status": "unloaded"
+    },
+    {
+      "family": "Shanhe Serif",
+      "status": "loaded"
+    }
+  ],
+  "exceptions": [],
+  "method": "Isolated desktop headless Chrome on production HTTPS; waited for visible images, scrolled all 30 original links to trigger lazy loading, confirmed decoded naturalWidth without fallback and actual font load, then captured loaded views. This is not a cold-network performance benchmark or mobile hardware test."
+}

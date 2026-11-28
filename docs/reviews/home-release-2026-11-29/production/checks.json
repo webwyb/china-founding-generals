@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "sha": "743608bac66cd0e6a339be68b4a428b832294d88",
+  "applicationRun": 46169824249,
+  "assetsRun": 46169824293,
+  "origin": "https://shanhe.binnwu.top",
+  "homeBrowserObservations": 30,
+  "topicsBrowserObservations": 52,
+  "httpEntrances": 19,
+  "portraitFilesVerified": 30,
+  "fontBytesAndCorsVerified": true,
+  "sitemapEntries": 1627,
+  "scope": "Production HTTPS and COS assets; isolated desktop headless Chrome. No mobile/WeChat hardware, screen reader, other engines or reader study.",
+  "actualPortraitDecodesVerified": 30,
+  "actualSerifFontLoaded": true
+}

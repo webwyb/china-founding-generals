@@ -1,0 +1,381 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-29T01:23:10.340310+08:00",
+  "version": {
+    "sha": "743608bac66cd0e6a339be68b4a428b832294d88",
+    "run": "46169824249",
+    "attempt": "1"
+  },
+  "origin": "https://shanhe.binnwu.top",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 51113,
+      "sha256": "ee766258a8106026cdbbf39a58493f0d692354a052e215e806e9e52690993898",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/generals/",
+      "status": 200,
+      "bytes": 34275,
+      "sha256": "a6e769042989cbf419c8f79f555d52a7d47138e8874d951f06cace3bad1d5ad9",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/people/",
+      "status": 200,
+      "bytes": 224988,
+      "sha256": "e0aac6b05bc822560aa34596ef60922424e889302e8a050b6d90dc6bddfa80f9",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "bytes": 12252,
+      "sha256": "ba10948202c3f139016cd3134a41ea00d0036f34f8bff7f19d3f516701676f25",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/card/?id=lizhen",
+      "status": 200,
+      "bytes": 5727,
+      "sha256": "0d73c73ea1c554f57b2b0cd7113a692496a75126a6ebcd20f467e709c2cfab81",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/people/zhude/",
+      "status": 200,
+      "bytes": 33500,
+      "sha256": "ff0a94615dadc60f440062331ff03a286548b822fa1d996dbb1e8e5cd8559e0f",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/people/suyu/",
+      "status": 200,
+      "bytes": 33845,
+      "sha256": "0d46f2058f5ef9901c414e5aab90c69c99a46a38c5b0149386f3b86ff5d3b913",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/people/p0262/",
+      "status": 200,
+      "bytes": 29952,
+      "sha256": "edcfa29ea37d20104da1eb8e365c8e9bf6a51f8aeb386045554a0af1bc803bb6",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/topics/",
+      "status": 200,
+      "bytes": 12246,
+      "sha256": "23d65eac6787629c19af0b009fb8f8d7760cdb5ab0ad2877391f3d5d04be444f",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/topics/early-lives/",
+      "status": 200,
+      "bytes": 22028,
+      "sha256": "dabb05c7e547b0877f5648513067d906143334546a8f1a9fb701ceda2af27ed7",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/topics/marshals/",
+      "status": 200,
+      "bytes": 78516,
+      "sha256": "98ccd06946aa5f65deac90374164ba179be434a1bd868241f6dbfa18edc8cfae",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/topics/military-schools/",
+      "status": 200,
+      "bytes": 22459,
+      "sha256": "561857f9ba7b74f0c587b1cd1b2483f5b43001195513322671ac9cdbf6fe3eca",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/topics/public-service/",
+      "status": 200,
+      "bytes": 22234,
+      "sha256": "aac80fd16467039290c42c3fef8fb41678f06aed977dffc2187ab99b58e95b4a",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/topics/reunions/",
+      "status": 200,
+      "bytes": 21947,
+      "sha256": "05e47eb8c0c3ee747e821ccf3738e205865b17554e6d416a153710fd441d68d9",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/topics/shanghai/",
+      "status": 200,
+      "bytes": 45466,
+      "sha256": "78c746eb9b16e655366a159e87efff86b2c5d933eb2d95857fe3dfa9418e25e2",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/topics/specialists/",
+      "status": 200,
+      "bytes": 22122,
+      "sha256": "f9a8791bb1a1a9fdda22491321d69428494ac59e3761df814e183e6f61f05ef7",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/topics/supply/",
+      "status": 200,
+      "bytes": 22016,
+      "sha256": "c7fa37a3ede6b47fbb0b5de5290cdf17d4b4ec5c014f713ebd75edeb58c7956e",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 71,
+      "sha256": "f65f72b52645f67d44f34560a902c4f9d0f150691f5833e9e84004c8a5a4b798",
+      "userAndCrawlerResponsesEqual": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "bytes": 104267,
+      "sha256": "019b02ac0c7a03cad7dc4507860415d142f6eb9a3fabcdbaf7ba9955e0dedbb0",
+      "userAndCrawlerResponsesEqual": true
+    }
+  ],
+  "sitemapEntries": 1627,
+  "unknownPersonTopicAndUnpublishedAtlas": 404,
+  "portraits": [
+    {
+      "id": "zhude",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/9eacd1d770c50eee7b52f4c641490d1d93894e2255bee081af526ebe5bcdf42b/zhude.jpg",
+      "bytes": 137058,
+      "sha256": "9eacd1d770c50eee7b52f4c641490d1d93894e2255bee081af526ebe5bcdf42b",
+      "matchesSource": true
+    },
+    {
+      "id": "xuhaidong",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/0c525bd4b242828ee700c80969a5483f6517a2047840a6b18fbf7115956ddb3b/xuhaidong.jpg",
+      "bytes": 30330,
+      "sha256": "0c525bd4b242828ee700c80969a5483f6517a2047840a6b18fbf7115956ddb3b",
+      "matchesSource": true
+    },
+    {
+      "id": "p0021",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/8937f36c8e49320d405f4222254c885a647474473cb67d2d60f2c90cbaba6362/p0021.jpg",
+      "bytes": 73357,
+      "sha256": "8937f36c8e49320d405f4222254c885a647474473cb67d2d60f2c90cbaba6362",
+      "matchesSource": true
+    },
+    {
+      "id": "p0080",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/8b4b19afee8ca5bd50ea5b6b8e3a5ef6187923927242492dcf6a930d7dc439cc/p0080.png",
+      "bytes": 172410,
+      "sha256": "8b4b19afee8ca5bd50ea5b6b8e3a5ef6187923927242492dcf6a930d7dc439cc",
+      "matchesSource": true
+    },
+    {
+      "id": "p0258",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/1bae2ab47035186f3be339a710b8f0c6d6a6a155a2de82fa66417f9e948664a3/p0258.jpg",
+      "bytes": 122893,
+      "sha256": "1bae2ab47035186f3be339a710b8f0c6d6a6a155a2de82fa66417f9e948664a3",
+      "matchesSource": true
+    },
+    {
+      "id": "suyu",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/b62e527f9f75430e82a23ce2c220819237f3118b10fb8e0d5caa449a858d5888/suyu.jpg",
+      "bytes": 17770,
+      "sha256": "b62e527f9f75430e82a23ce2c220819237f3118b10fb8e0d5caa449a858d5888",
+      "matchesSource": true
+    },
+    {
+      "id": "chenqihan",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/f8fc631f16907db3a8e5c9e335284409a20457cf9c3b99151576a53c4fa658c1/chenqihan.jpg",
+      "bytes": 10930,
+      "sha256": "f8fc631f16907db3a8e5c9e335284409a20457cf9c3b99151576a53c4fa658c1",
+      "matchesSource": true
+    },
+    {
+      "id": "p0079",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/eccd81d5e4ec519d6425dc72c9692b38607137b48ac5487f94d4e9ca344de430/p0079.jpg",
+      "bytes": 43069,
+      "sha256": "eccd81d5e4ec519d6425dc72c9692b38607137b48ac5487f94d4e9ca344de430",
+      "matchesSource": true
+    },
+    {
+      "id": "p0257",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/5c46787044393d09b86dd09e1708e3551530e729872a2ae58c668f907ea25010/p0257.jpg",
+      "bytes": 88179,
+      "sha256": "5c46787044393d09b86dd09e1708e3551530e729872a2ae58c668f907ea25010",
+      "matchesSource": true
+    },
+    {
+      "id": "p0005",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/030915fa7b52fb1366e0858b990b8e34984a08696fcd07a5bc040f000d8bd7f8/p0005.jpg",
+      "bytes": 171724,
+      "sha256": "030915fa7b52fb1366e0858b990b8e34984a08696fcd07a5bc040f000d8bd7f8",
+      "matchesSource": true
+    },
+    {
+      "id": "hongxuezhi",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/610d5a33f4d7162c57432addcfae274f26a8267be9d6810e1d3feca119e40403/hongxuezhi.jpg",
+      "bytes": 9212,
+      "sha256": "610d5a33f4d7162c57432addcfae274f26a8267be9d6810e1d3feca119e40403",
+      "matchesSource": true
+    },
+    {
+      "id": "p0078",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/9cb7cc3f8785aade6a7aad1f81aeee8b306a622f3436846ab71f959ff3a6944d/p0078.jpg",
+      "bytes": 37716,
+      "sha256": "9cb7cc3f8785aade6a7aad1f81aeee8b306a622f3436846ab71f959ff3a6944d",
+      "matchesSource": true
+    },
+    {
+      "id": "p0256",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/179e8af8d5da1e926d17056f5063464be17fe5af271c56943c4d980760c63794/p0256.jpg",
+      "bytes": 114058,
+      "sha256": "179e8af8d5da1e926d17056f5063464be17fe5af271c56943c4d980760c63794",
+      "matchesSource": true
+    },
+    {
+      "id": "p0004",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/b274f0450918e9b9312075e2c24f2b4aba5eb982010ee2f2bdf47bda540c992c/p0004.jpg",
+      "bytes": 72776,
+      "sha256": "b274f0450918e9b9312075e2c24f2b4aba5eb982010ee2f2bdf47bda540c992c",
+      "matchesSource": true
+    },
+    {
+      "id": "p0015",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/4d01dc026f4224c1718c146d457cda26e37b13e9700eaef650e9c6f23e52ee0c/p0015.jpg",
+      "bytes": 15627,
+      "sha256": "4d01dc026f4224c1718c146d457cda26e37b13e9700eaef650e9c6f23e52ee0c",
+      "matchesSource": true
+    },
+    {
+      "id": "zhangzhen",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/f4ad82a34fd6fbefc16e885f0e2a9dc6b4ba73b2db51476d0d34048c21775f01/zhangzhen.jpg",
+      "bytes": 75037,
+      "sha256": "f4ad82a34fd6fbefc16e885f0e2a9dc6b4ba73b2db51476d0d34048c21775f01",
+      "matchesSource": true
+    },
+    {
+      "id": "p0255",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/0a007c2045bc1eda159486217b2ef28c468e3aa623f5164ccd3abc6eef1e5ca9/p0255.jpg",
+      "bytes": 80644,
+      "sha256": "0a007c2045bc1eda159486217b2ef28c468e3aa623f5164ccd3abc6eef1e5ca9",
+      "matchesSource": true
+    },
+    {
+      "id": "p0003",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/546d1fb4f474528c0423315a381f342c52ae3525904035edf85fc7dd30adefa2/p0003.jpg",
+      "bytes": 67610,
+      "sha256": "546d1fb4f474528c0423315a381f342c52ae3525904035edf85fc7dd30adefa2",
+      "matchesSource": true
+    },
+    {
+      "id": "p0014",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/740106ea0126ab192e81ed186d31e03542dd55d2f45a722e28d4c9cc62a6a595/p0014.jpg",
+      "bytes": 66577,
+      "sha256": "740106ea0126ab192e81ed186d31e03542dd55d2f45a722e28d4c9cc62a6a595",
+      "matchesSource": true
+    },
+    {
+      "id": "p0024",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/48565c833dfd250a9a75f2080c4703951fa6a646d20b0b9a5b2ebca47b7c2591/p0024.jpg",
+      "bytes": 194720,
+      "sha256": "48565c833dfd250a9a75f2080c4703951fa6a646d20b0b9a5b2ebca47b7c2591",
+      "matchesSource": true
+    },
+    {
+      "id": "lizhen",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/68560f4827f9c5842b5e80d76365972d3b50d7375d128a64583714c4d68726a8/lizhen.jpg",
+      "bytes": 5078,
+      "sha256": "68560f4827f9c5842b5e80d76365972d3b50d7375d128a64583714c4d68726a8",
+      "matchesSource": true
+    },
+    {
+      "id": "p0002",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/7870288e31cfdfb6be78f1d27b0096119eefe99ef236db21cb9458a8cf243503/p0002.jpg",
+      "bytes": 19425,
+      "sha256": "7870288e31cfdfb6be78f1d27b0096119eefe99ef236db21cb9458a8cf243503",
+      "matchesSource": true
+    },
+    {
+      "id": "p0013",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/124e42c8b130e8e38f32bb2cd9a9ea9334e080dccce0387aee525e5d20fcd443/p0013.jpg",
+      "bytes": 72577,
+      "sha256": "124e42c8b130e8e38f32bb2cd9a9ea9334e080dccce0387aee525e5d20fcd443",
+      "matchesSource": true
+    },
+    {
+      "id": "p0023",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/6d4f0a88f36b16622848aa96c38d2d7531cdfa606bed6e8a712156c4698d19dc/p0023.jpg",
+      "bytes": 139418,
+      "sha256": "6d4f0a88f36b16622848aa96c38d2d7531cdfa606bed6e8a712156c4698d19dc",
+      "matchesSource": true
+    },
+    {
+      "id": "p0082",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/125314a23fb2b4e8ee91c0f3a904ff2d39cf65aac981add47786ae93c8bd3163/p0082.jpg",
+      "bytes": 32605,
+      "sha256": "125314a23fb2b4e8ee91c0f3a904ff2d39cf65aac981add47786ae93c8bd3163",
+      "matchesSource": true
+    },
+    {
+      "id": "xuxiangqian",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/01c531dc06c32d7161568c3a80c0c48bafa3f5adc4a3d449fa2708e5ea76a805/xuxiangqian.jpg",
+      "bytes": 78392,
+      "sha256": "01c531dc06c32d7161568c3a80c0c48bafa3f5adc4a3d449fa2708e5ea76a805",
+      "matchesSource": true
+    },
+    {
+      "id": "p0012",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/3955204c18cf7cef8db5684df276b36c55597dc5f1a160a8414877b2aa69e52d/p0012.jpg",
+      "bytes": 34531,
+      "sha256": "3955204c18cf7cef8db5684df276b36c55597dc5f1a160a8414877b2aa69e52d",
+      "matchesSource": true
+    },
+    {
+      "id": "p0022",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/c0e594f235bd82af5c714400962a05d5db08f38b6d539037832e61424382dbb8/p0022.jpg",
+      "bytes": 66008,
+      "sha256": "c0e594f235bd82af5c714400962a05d5db08f38b6d539037832e61424382dbb8",
+      "matchesSource": true
+    },
+    {
+      "id": "p0081",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/f7a416f35e73b350ef68c6631af06efa849e8e559b7fe724e259b243c1addc96/p0081.jpg",
+      "bytes": 35241,
+      "sha256": "f7a416f35e73b350ef68c6631af06efa849e8e559b7fe724e259b243c1addc96",
+      "matchesSource": true
+    },
+    {
+      "id": "p0259",
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/d13666d16185c06f824f941c9c1f1a6bc789fe8762455a4847ffe81792eb165b/p0259.jpg",
+      "bytes": 142382,
+      "sha256": "d13666d16185c06f824f941c9c1f1a6bc789fe8762455a4847ffe81792eb165b",
+      "matchesSource": true
+    }
+  ],
+  "styles": [
+    {
+      "url": "https://shanhe.binnwu.top/css/vendors.bdf6fb55.css",
+      "bytes": 8339,
+      "sha256": "bdf6fb552b5a1440084a12868f47f7b7358bb7c4e7cb911dbd3e7eb76e6e2b9d"
+    },
+    {
+      "url": "https://shanhe.binnwu.top/css/index.82f17848.css",
+      "bytes": 58961,
+      "sha256": "9cd1033481bc7f07497b8cc91b395945064a1af3646e4864a71a6a9fc398930c"
+    }
+  ],
+  "fonts": [
+    {
+      "url": "https://media-1301987491.cos.ap-beijing.myqcloud.com/shanhe/assets/d31cea30773c446b38d49b0036fa37f263c8ad07e2082a083331d23c247ff243/shanhe-serif.woff2",
+      "bytes": 678608,
+      "sha256": "d31cea30773c446b38d49b0036fa37f263c8ad07e2082a083331d23c247ff243",
+      "accessControlAllowOrigin": "https://shanhe.binnwu.top",
+      "matchesSource": true
+    }
+  ],
+  "method": "Public HTTPS raw HTTP with normal TLS verification, reader/crawler-label response comparison, 30 immutable COS portrait byte hashes and the deployed font/CORS checked against release source. No browser execution, actual search crawler, phone, WeChat or reader study."
+}
