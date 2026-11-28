@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL('..', import.meta.url)), require = createRequ
 const json = async file => JSON.parse(await readFile(resolve(root, file), 'utf8'))
 const people = await json('src/data/catalog.generated.json')
 const topics = await Promise.all(['marshals', 'shanghai'].map(id => json(`data/topics/${id}.json`)))
+const registry = await json('data/topics/sources.json')
 assert.deepEqual(topics[0].entries.map(entry => entry.archiveId).sort(), people.filter(person => person.rank === '元帅').map(person => person.id).sort(), '十位元帅必须完整且无其他军衔混入')
 for (const topic of topics) {
   assert.equal(new Set(topic.entries.map(entry => entry.id)).size, topic.entries.length)
@@ -16,6 +17,14 @@ for (const topic of topics) {
   for (const entry of topic.entries) {
     assert.ok(entry.name && entry.focus && entry.question)
     assert.ok(entry.paragraphs.length >= 2)
+    if (topic.id === 'marshals') assert.ok(entry.overview?.text && entry.overview.sourceUrls.length, '十位元帅均有带出处的总览')
+    if (entry.overview) {
+      assert.ok(entry.overview.text.length <= 150, '总览保持简明，完整生平由正文承接')
+      for (const url of entry.overview.sourceUrls) {
+        assert.ok(entry.paragraphs.some(paragraph => paragraph.sourceUrls.includes(url)), '总览出处必须属于本人的正文资料')
+        assert.ok(registry.sources.some(source => source.url === url && source.checkedAt), '新增总览出处已登记查阅范围')
+      }
+    }
     if (entry.archiveId) assert.equal(people.find(person => person.id === entry.archiveId)?.name, entry.name)
     for (const paragraph of entry.paragraphs) {
       assert.ok(paragraph.text && paragraph.sourceUrls.length)
@@ -34,6 +43,7 @@ for (const topic of topics) {
   }
 }
 assert.ok(topics[0].entries.find(entry => entry.name === '林彪').paragraphs.some(paragraph => paragraph.text.includes('反革命集团')), '导览不可丢掉后期历史结论')
+assert.ok(topics[0].entries.find(entry => entry.name === '林彪').overview.text.includes('反革命集团'), '快速总览也保留后期历史结论')
 assert.ok(topics[0].entries.every(entry => entry.relatedEntries?.length), '十位元帅均有带依据的联读入口')
 assert.ok(new Set(topics[1].entries.map(entry => entry.field)).size >= 5)
 assert.ok(topics[1].entries.every(entry => entry.connection?.kind && entry.connection?.place), '地方专题逐人说明实际地点关系')

@@ -590,6 +590,15 @@ a { color: inherit; }
 .topic-link-description { display: block; font-size: 14px; color: $muted; }
 .topics-main { padding-top: 36px; padding-bottom: 80px; }
 .topic-heading { max-width: 850px; padding: 20px 0 38px; }
+.topic-reading-start { max-width: 850px; border-top: 2px solid $ink; padding: 22px 0 32px; line-height: 1.9; }
+.topic-reading-start > .topic-entry-actions { margin: 16px 0; }
+.topic-overview { padding-top: 24px; }
+.topic-overview-entry { border-bottom: 1px solid $line; padding: 20px 0; }
+.topic-overview-entry .topic-focus .text-link { font-size: inherit; line-height: 1.7; text-align: left; }
+.topic-overview-entry .topic-prose { font-size: 17px; }
+.topic-resume { max-width: 100%; white-space: normal; text-align: left; }
+.topic-directory-title { scroll-margin-top: 24px; }
+.topic-directory-title:focus-visible { outline: 2px solid $red; outline-offset: 4px; }
 .topic-title-phrase { display: inline-block; }
 .topic-intro { max-width: 780px; margin: 20px 0; font-size: 17px; line-height: 2; }
 .topic-reading-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 72px; align-items: start; }

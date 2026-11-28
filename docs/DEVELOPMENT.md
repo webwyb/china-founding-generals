@@ -101,3 +101,9 @@ node scripts/python.mjs scripts/build_design_font.py
 `npm run validate:topics` 已纳入 `npm run check`，覆盖十位元帅集合、两条路线的段落／节点出处、地方关系、冲突字段和阅读标记异常。H5静态生成现有1622份HTML及1621条站点地图地址。共享专题页面也编译到微信，主包仍由现有2MiB预算约束；这不代表原生体验已验收。
 
 `node scripts/test_topics_browser.mjs` 是按需运行的独立无头Chrome验收，不纳入普通离线检查。默认macOS Chrome路径，可用 `SHANHE_CHROME` 指定已有Chrome可执行文件；测试使用临时独立配置，优先使用已存在的本项目5173预览，否则临时服务构建目录，结束后关闭自建服务和Chrome，不操作用户的标签页。它需要本机端口／浏览器执行权限，没有浏览器时不要宣称通过。计划及真实读者验证门槛见 `NEXT_PHASE.md`，结果和准确范围见 `reviews/topics-2026-11-18/REVIEW.md`。
+
+## 元帅专题打磨（2026-11-28）
+
+当前三阶段计划已在NEXT_PHASE.md收敛为元帅专题。新增入门总览维护data/topics/marshals.json的overview（text、sourceUrls），类型为可选以兼容既有上海专题；元帅十人必须齐全，出处必须属于本人正文且登记在sources.json。普通构建仍不联网，不依赖研究缓存。
+
+无头Chrome验收脚本会检查总览、继续入口、人物目录、纪念卡和存储异常，默认输出本轮docs/reviews/marshals-2026-11-28/；可通过SHANHE_TOPICS_REVIEW指定新目录。浏览器版本与实际范围记录在该目录browser.json，不覆盖旧的data/testing/topics-browser.json与2026-11-18截图。该脚本不进行真机或真实读者测试。

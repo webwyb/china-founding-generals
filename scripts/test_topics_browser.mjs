@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const output = resolve(root, 'dist/h5'), evidence = resolve(root, 'docs/reviews/topics-2026-11-18')
+const output = resolve(root, 'dist/h5'), evidence = resolve(root, process.env.SHANHE_TOPICS_REVIEW || 'docs/reviews/marshals-2026-11-28')
 const origin = 'http://127.0.0.1:5173'
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms))
 const directory = await mkdtemp(resolve(tmpdir(), 'shanhe-topic-chrome-'))
@@ -66,7 +66,7 @@ try {
     for (let attempt = 0; attempt < 120; attempt++) { if (await evaluate(expression)) return; await pause(100) }
     throw Error(`页面条件未满足：${expression}`)
   }
-  const ready = path => until(`location.pathname === ${JSON.stringify(path)} && document.documentElement.dataset.routeReady === ${JSON.stringify(path)} && !document.getElementById('prerender')`)
+  const ready = (path, key = path) => until(`location.pathname === ${JSON.stringify(path)} && document.documentElement.dataset.routeReady === ${JSON.stringify(key)} && !document.getElementById('prerender')`)
   const navigate = async path => { await send('Page.navigate', { url: origin + path }); await ready(path); await evaluate('document.fonts.ready.then(()=>true)') }
   const click = text => evaluate(`(()=>{const target=[...document.querySelectorAll('a,button')].find(element=>element.getClientRects().length&&element.textContent.trim()===${JSON.stringify(text)});if(!target)throw Error('找不到控件：'+${JSON.stringify(text)});target.click();return true})()`)
   await send('Page.enable'); await send('Runtime.enable')
@@ -81,6 +81,18 @@ try {
         assert.equal(await evaluate(`getComputedStyle(document.querySelector('.topic-directory-names')).display`), 'grid')
         await evaluate(`document.querySelector('.topic-directory-toggle').click()`)
         notes.push({ check: '390px人物目录展开和收起' })
+      }
+      if (path === '/topics/marshals/') {
+        await click('先看十人总览')
+        assert.equal(await evaluate(`document.querySelectorAll('.topic-overview-entry').length`), 10)
+        const size = await evaluate(`({body:document.body.scrollWidth,scroll:document.scrollingElement.scrollWidth})`)
+        assert.ok(size.body <= width + 1 && size.scroll <= width + 1, '展开总览无横向溢出')
+        if (width === 390) {
+          await evaluate(`document.querySelector('#topic-overview').scrollIntoView({block:'start'})`)
+          await writeFile(resolve(evidence, 'overview-390.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
+        }
+        await click('收起十人总览')
+        notes.push({ check: '十人总览展开／收起与实际布局', width })
       }
       const dimensions = await evaluate(`({width:innerWidth,body:document.body.scrollWidth,scroll:document.scrollingElement.scrollWidth,main:[...document.querySelectorAll('main')].filter(e=>e.getClientRects().length).map(e=>({scroll:e.scrollWidth,client:e.clientWidth})),h1:[...document.querySelectorAll('h1')].filter(e=>e.getClientRects().length).map(e=>e.textContent)})`)
       assert.equal(dimensions.width, width)
@@ -102,6 +114,25 @@ try {
   const priorDocument = await evaluate('performance.timeOrigin')
   await send('Page.reload'); await until(`performance.timeOrigin !== ${priorDocument}`); await ready('/topics/marshals/')
   assert.ok((await evaluate(`document.querySelector('.topic-directory').textContent`)).includes('已标记读过 1 / 10'))
+  await click('继续未标记的章节：彭德怀')
+  assert.equal(await evaluate('document.activeElement.id'), 'topic-entry-p0002')
+  await click('返回人物目录')
+  assert.equal(await evaluate('document.activeElement.id'), 'topic-directory-title')
+  await click('先看十人总览')
+  await evaluate(`document.querySelector('.topic-overview-entry a').click()`)
+  assert.equal(await evaluate('document.activeElement.id'), 'topic-entry-zhude')
+  const cardLinks = await evaluate(`[...document.querySelectorAll('.topic-entry')].map(entry=>({person:entry.querySelector('h2').id.replace('topic-entry-',''),card:entry.querySelector('a[href^="/card/"]')?.getAttribute('href')}))`)
+  assert.equal(cardLinks.length, 10)
+  assert.ok(cardLinks.every(link => link.card && new URL(link.card, origin).searchParams.get('id') === link.person))
+  notes.push({ check: '刷新后继续未标记章节、返回目录焦点、总览进入本人正文、十张纪念卡入口身份一致' })
+  await evaluate(`document.querySelector('.topic-entry a[href="/card/?id=zhude"]').click()`)
+  await ready('/card/', '/card/?id=zhude')
+  await until(`document.querySelector('img.live-card-preview')?.src.startsWith('data:image/png')`)
+  assert.ok((await evaluate(`document.querySelector('img.live-card-preview').alt`)).includes('朱德'))
+  assert.equal(await evaluate(`new URLSearchParams(location.search).get('id')`), 'zhude')
+  await click('返回朱德的故事'); await ready('/people/zhude/')
+  await click('十位元帅：从战争到建设'); await ready('/topics/marshals/')
+  notes.push({ check: '专题纪念卡入口实际生成朱德PNG，经完整档案返回专题；未执行下载、相册保存或真机识码' })
   await click('下一位：彭德怀')
   assert.equal(await evaluate('document.activeElement.id'), 'topic-entry-p0002')
   await click('联读：徐向前')
@@ -114,6 +145,17 @@ try {
   await click('十位元帅：从战争到建设'); await ready('/topics/marshals/')
   await click('清除本专题已读标记')
   assert.ok((await evaluate(`document.querySelector('.topic-directory').textContent`)).includes('已标记读过 0 / 10'))
+  for (let index = 0; index < 10; index++) {
+    await evaluate(`document.querySelectorAll('.topic-entry-actions button[aria-pressed]')[${index}].click()`)
+    await until(`document.querySelector('.topic-directory').textContent.includes('已标记读过 ${index + 1} / 10')`)
+  }
+  await click('从朱德重新读起')
+  assert.equal(await evaluate('document.activeElement.id'), 'topic-entry-zhude')
+  await click('人物生平')
+  const marshalMail = await evaluate(`document.querySelector('.topic-feedback a[href^="mailto:"]').href`)
+  assert.ok(new URL(marshalMail).searchParams.get('body').includes('我想继续阅读：人物生平'))
+  await click('清除本专题已读标记')
+  notes.push({ check: '全部手动标记后可重新阅读、元帅反馈范围与清除后恢复' })
   await evaluate(`document.querySelector('a[href="/topics/shanghai/"]').click()`); await ready('/topics/shanghai/')
   assert.equal(await evaluate(`document.querySelectorAll('.topic-entry').length`), 10)
   assert.ok((await evaluate(`document.body.textContent`)).includes('故居入住年份存在来源差异'))
@@ -131,7 +173,7 @@ try {
   notes.push({ check: '目录链接键盘Enter与目标标题焦点' })
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, deviceScaleFactor: 1, mobile: false })
   await navigate('/topics/marshals/')
-  await evaluate(`window.__topicStorageWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('Test storage full','QuotaExceededError')};document.querySelector('.topic-entry-actions button').scrollIntoView({block:'center'})`)
+  await evaluate(`window.__topicStorageWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('Test storage full','QuotaExceededError')};document.querySelector('.topic-entry .topic-entry-actions button').scrollIntoView({block:'center'})`)
   await click('标记读过')
   await until(`document.querySelectorAll('.topic-entry .topic-message[role="alert"]').length === 1`)
   const failure = await evaluate(`(()=>{const entry=document.querySelector('.topic-entry'),message=entry.querySelector('.topic-message'),button=entry.querySelector('.topic-entry-actions button');return {message:message.textContent,marked:button.getAttribute('aria-pressed'),top:message.getBoundingClientRect().top,bottom:message.getBoundingClientRect().bottom,viewport:innerHeight,total:document.querySelectorAll('.topic-message').length}})()`)
@@ -155,9 +197,9 @@ try {
   notes.push({ check: '实际清除存储失败时目录原位提示、保留已读计数、恢复后可清除' })
   assert.deepEqual(exceptions, [], '运行时未捕获异常')
   const browser = await send('Browser.getVersion')
-  const report = { status: 'passed', checkedAt: '2026-11-18', browser, method: 'Isolated headless desktop Chrome through CDP, actual DOM/layout, DOM click handlers, application navigation, local storage and dispatched keyboard events. Not a visible-browser session, pointer/touch hit-testing, mobile device, WeChat, screen reader, production visit or real reader study.', notes, exceptions }
-  await writeFile(resolve(root, 'data/testing/topics-browser.json'), JSON.stringify(report, null, 2) + '\n')
-  console.log(`无头Chrome专题验收通过：${notes.length}项观察；6张首屏截图。未执行手机、微信真机或真实读者验证。`)
+  const report = { status: 'passed', checkedAt: new Date().toISOString(), browser, method: 'Isolated headless desktop Chrome through CDP, actual DOM/layout, DOM click handlers, application navigation, local storage and dispatched keyboard events. Not a visible-browser session, pointer/touch hit-testing, mobile device, WeChat, screen reader, production visit or real reader study.', notes, exceptions }
+  await writeFile(resolve(evidence, 'browser.json'), JSON.stringify(report, null, 2) + '\n')
+  console.log(`无头Chrome专题验收通过：${notes.length}项观察；截图与报告保存在${evidence}。未执行手机、微信真机或真实读者验证。`)
 } finally {
   socket?.close()
   if (chrome && chrome.exitCode === null) {

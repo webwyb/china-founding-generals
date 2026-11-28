@@ -7,6 +7,7 @@ export interface TopicEntry {
   name: string
   field: string
   focus: string
+  overview?: { text: string; sourceUrls: string[] }
   archiveId?: string | null
   paragraphs: { text: string; sourceUrls: string[] }[]
   milestones: { label: string; text: string; sourceUrl: string }[]
