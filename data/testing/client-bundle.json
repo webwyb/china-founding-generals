@@ -2,7 +2,7 @@
   "status": "passed",
   "bundles": [
     {
-      "name": "analytics-dependency.GTYA72VV.js",
+      "name": "analytics-dependency.F4QALSCJ.js",
       "bytes": 133084,
       "gzipBytes": 43070
     },
@@ -12,62 +12,85 @@
       "gzipBytes": 297
     },
     {
-      "name": "analytics.7M4O4ZCO.js",
+      "name": "analytics.ZPACQPJ6.js",
       "bytes": 2584,
       "gzipBytes": 1269
     },
     {
-      "name": "app.823dbe4a.js",
-      "bytes": 32944,
-      "gzipBytes": 5600
+      "name": "app.4e2f9a4e.js",
+      "bytes": 33540,
+      "gzipBytes": 5689
     },
     {
-      "name": "common.5762aece.js",
-      "bytes": 870841,
-      "gzipBytes": 120567
+      "name": "common.bac764d3.js",
+      "bytes": 876870,
+      "gzipBytes": 122639
     },
     {
-      "name": "index.1ae2ba8e.js",
-      "bytes": 14348,
-      "gzipBytes": 4654
+      "name": "index.2b5cd2b6.js",
+      "bytes": 1907,
+      "gzipBytes": 811
     },
     {
-      "name": "index.1d9e3651.js",
-      "bytes": 15445,
-      "gzipBytes": 4565
+      "name": "index.327a11eb.js",
+      "bytes": 14166,
+      "gzipBytes": 4760
     },
     {
-      "name": "index.76196445.js",
-      "bytes": 11030,
-      "gzipBytes": 3781
+      "name": "index.37105a19.js",
+      "bytes": 15211,
+      "gzipBytes": 5007
     },
     {
-      "name": "index.d64e4e05.js",
-      "bytes": 9429,
-      "gzipBytes": 2944
+      "name": "index.39f3ba7e.js",
+      "bytes": 16580,
+      "gzipBytes": 4846
     },
     {
-      "name": "index.d912ffbe.js",
-      "bytes": 1816,
-      "gzipBytes": 778
+      "name": "index.4e5222ab.js",
+      "bytes": 39937,
+      "gzipBytes": 12125
     },
     {
-      "name": "index.dce5e130.js",
-      "bytes": 14482,
-      "gzipBytes": 4369
+      "name": "index.66129563.js",
+      "bytes": 9535,
+      "gzipBytes": 2987
     },
     {
-      "name": "index.dead90fa.js",
-      "bytes": 11983,
-      "gzipBytes": 3992
+      "name": "index.bd43059f.js",
+      "bytes": 15927,
+      "gzipBytes": 4842
     },
     {
-      "name": "vendors.94883dee.js",
-      "bytes": 307756,
-      "gzipBytes": 99198
+      "name": "index.de2abf79.js",
+      "bytes": 11804,
+      "gzipBytes": 3944
+    },
+    {
+      "name": "terrain-3d.d101092a.js",
+      "bytes": 780632,
+      "gzipBytes": 193935
+    },
+    {
+      "name": "vendors.66a9bd81.js",
+      "bytes": 307764,
+      "gzipBytes": 99202
+    },
+    {
+      "name": "webglTerrain.b81a6218.js",
+      "bytes": 17505,
+      "gzipBytes": 6867
     }
   ],
-  "totalBytes": 1426263,
-  "totalGzipBytes": 295084,
-  "method": "Production JavaScript bytes and gzip sizes, excluding separately loaded profile/search JSON; size budgets only, not browser timing."
+  "totalBytes": 2277567,
+  "totalGzipBytes": 512290,
+  "applicationBytes": 1496935,
+  "optionalTerrain": [
+    {
+      "name": "terrain-3d.d101092a.js",
+      "bytes": 780632,
+      "gzipBytes": 193935
+    }
+  ],
+  "method": "All production JavaScript is accounted for. Existing application budget remains 2MB; the separately loaded optional 3D runtime has its own 900KB/240KB-gzip cap and is absent from initial HTML preloads. Sizes are not browser timings."
 }

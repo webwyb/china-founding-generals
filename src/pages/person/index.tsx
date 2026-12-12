@@ -34,12 +34,25 @@ export default function PersonPage() {
     if (process.env.TARO_ENV !== 'h5') return
     const root = profileRoot.current
     const page = root?.closest('.taro_page')
+    const navigation = root?.querySelector('.profile-reading-nav')
+    const actionBar = root?.parentElement?.querySelector('.profile-action-bar')
+    const reading = root?.querySelector('.person-reading-layout')
+    const progress = root?.querySelector<HTMLElement>('.profile-reading-progress')
     let frame = 0
     const update = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         if (!root?.getClientRects().length) return
-        const top = (root.querySelector('.profile-reading-nav')?.getBoundingClientRect().bottom || 0) + 32
+        const nav = navigation?.getBoundingClientRect()
+        const top = (nav?.bottom || 0) + 32
+        if (reading && progress) {
+          const bounds = reading.getBoundingClientRect()
+          const inset = nav?.height || 0
+          const available = window.innerHeight - inset - (actionBar?.getBoundingClientRect().height || 0)
+          const distance = Math.max(1, bounds.height - available)
+          const fraction = Math.min(1, Math.max(0, (inset - bounds.top) / distance))
+          progress.style.transform = `scaleX(${fraction})`
+        }
         const ids = window.matchMedia('(max-width: 900px)').matches
           ? ['profile-biography', 'profile-sources', 'profile-timeline'] : ['profile-biography', 'profile-sources']
         const reached = ids.filter(id => (root.querySelector(`#${id}`)?.getBoundingClientRect().top ?? Infinity) <= top)
@@ -51,9 +64,11 @@ export default function PersonPage() {
       })
     }
     page?.addEventListener('scroll', update, { passive: true })
+    reading?.addEventListener('toggle', update, true)
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
-    return () => { cancelAnimationFrame(frame); page?.removeEventListener('scroll', update); window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
+    update()
+    return () => { cancelAnimationFrame(frame); page?.removeEventListener('scroll', update); reading?.removeEventListener('toggle', update, true); window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
   }, [person?.id])
   useEffect(() => { setShowPortrait(false); setPortraitSize(null) }, [person?.id])
   useEffect(() => { setRemembered(person ? getRemembered().includes(person.id) : false) }, [person?.id])
@@ -86,34 +101,43 @@ export default function PersonPage() {
   }
   return <Shell active='explore' fixedActions>
     <Box className='container person-main' ref={profileRoot}>
-      <View className='profile-navigation'><Button className='back-link text-link' href='/generals/' onClick={() => returnTo('explore')}><Icon name='back' />将帅名录</Button><Text>{person.rank}人物档案</Text></View>
-      {landscape && <View className='profile-landscape'>
-        <Landscape landscape={landscape} eager />
-        <View className='landscape-heading'><Text className='landscape-overline'>家乡山河</Text><Text className='landscape-province serif'>{person.province}</Text><Text className='landscape-place'>{landscape.landmark}</Text></View>
-        <Text className='landscape-signature'>{landscape.landmark} · AI生成景观</Text>
-      </View>}
-      <View className={`person-feature ${landscape ? 'with-landscape' : ''}`}>
-        <View className='person-photo-frame'>
-          <Button className='portrait-open' disabled={person.portraitMissing} onClick={() => { if (process.env.TARO_ENV === 'weapp') void Taro.previewImage({ urls: [person.portrait] }); else setShowPortrait(true) }} aria-label={`查看${person.name}的完整历史肖像`} aria-expanded={showPortrait} aria-controls='portrait-dialog'>
-            <Portrait className='person-main-photo' src={person.portrait} name={person.name} eager onLoad={setPortraitSize} />
-            <View className='photo-frame-caption'><Text>{person.portraitMissing ? '历史肖像待补' : '历史肖像'}</Text>{!person.portraitMissing && <Text className='portrait-view-link'>查看原图<Icon name='search' /></Text>}</View>
-          </Button>
-        </View>
-        <View className='person-feature-copy'>
-          <View className='person-identity'>
-            <Text className='profile-introduction'>记住一个名字，走近一段历史</Text>
-            <View className={`person-name-row ${person.name.length > 4 ? 'long-name' : ''}`}><Heading className='person-name serif'>{person.name.split('·').map((part, index, parts) => <Inline key={index}>{part}{index < parts.length - 1 ? '·' : ''}</Inline>)}</Heading><Text className='rank-stamp'>{person.rank}</Text></View>
-            <Text className='person-years'>{lifeYears(person)}</Text>
+      <View className='profile-cover'>
+        <View className='profile-navigation'><Button className='back-link text-link' href='/generals/' onClick={() => returnTo('explore')}><Icon name='back' />将帅名录</Button><Text className='profile-category'>{person.rank}人物档案</Text></View>
+        {landscape && <View className='profile-landscape'>
+          <Landscape landscape={landscape} eager />
+          <View className='landscape-heading'><Text className='landscape-overline'>家乡山河</Text><Text className='landscape-province serif'>{person.province}</Text><Text className='landscape-place'>{landscape.landmark}</Text></View>
+          <Text className='landscape-signature'>{process.env.TARO_ENV === 'h5' ? person.province + ' · ' : ''}{landscape.landmark} · AI生成景观</Text>
+        </View>}
+        <View className={`person-feature ${landscape ? 'with-landscape' : ''}`}>
+          <View className='person-photo-frame'>
+            <Button className='portrait-open' disabled={person.portraitMissing} onClick={() => { if (process.env.TARO_ENV === 'weapp') void Taro.previewImage({ urls: [person.portrait] }); else setShowPortrait(true) }} aria-label={person.portraitMissing ? `${person.name}的历史肖像待补` : `查看${person.name}的完整历史肖像`} aria-expanded={showPortrait} aria-controls='portrait-dialog'>
+              <Portrait className='person-main-photo' src={person.portrait} name={person.name} eager onLoad={setPortraitSize} />
+              <View className='photo-frame-caption'><Text>{person.portraitMissing ? '历史肖像待补' : '历史肖像'}</Text>{!person.portraitMissing && <Text className='portrait-view-link'>查看原图<Icon name='search' /></Text>}</View>
+            </Button>
           </View>
-          <View className='person-hometown'><Text className='detail-label'>{person.hometownType || '家乡'}</Text><Text>{person.hometown}</Text>{!person.pendingFields?.includes('province') && <Button className='hometown-jump text-link' href={pageHref('explore', `province=${encodeURIComponent(person.province)}`)} onClick={() => openPage('explore', `province=${encodeURIComponent(person.province)}`)} aria-label={`浏览${person.province}籍将帅`}><Icon name='external' /></Button>}</View>
-          <Text className='person-tagline serif'>{person.tagline}</Text>
-          <View className='person-actions'><Button className='primary-button' href={pageHref('card', `id=${person.id}`)} onClick={makeCard}>制作纪念卡<Icon name='arrow' /></Button><Button className={`remember-button ${remembered ? 'remembered' : ''}`} onClick={remember} aria-pressed={remembered}><Icon name={remembered ? 'check' : 'bookmark'} />{remembered ? '已记住这个名字' : '记住这个名字'}</Button></View>
-          <Text className='scope-note'>铭记记录保存在当前设备，可在名录中再次找到。</Text>
-          {!!person.pendingFields?.length && <Text className='missing-data-note'>资料待核实：{person.pendingFields.map(key => missingLabels[key] || key).join('、')}。记载差异与出处见下方说明。</Text>}
-          {!!person.missingFields?.filter(key => !person.pendingFields?.includes(key)).length && <Text className='missing-data-note'>资料待补：{person.missingFields.filter(key => !person.pendingFields?.includes(key)).map(key => missingLabels[key] || key).join('、')}。</Text>}
+          <View className='person-feature-copy'>
+            <View className='person-identity'>
+              <Text className='profile-introduction'>记住一个名字，走近一段历史</Text>
+              <View className={`person-name-row ${person.name.length > 4 ? 'long-name' : ''}`}><Heading className='person-name serif'>{person.name.split('·').map((part, index, parts) => <Inline key={index}>{part}{index < parts.length - 1 ? '·' : ''}</Inline>)}</Heading><Text className='rank-stamp'>{person.rank}</Text></View>
+              <Text className='person-years'>{lifeYears(person)}</Text>
+            </View>
+            <View className='person-hometown'>
+              <Text className='detail-label'>{process.env.TARO_ENV === 'h5' && <Icon name='pin' />}{!person.pendingFields?.includes('hometown') && (person.hometownType || '家乡')}</Text>
+              <Text>{person.hometown}</Text>
+              {!person.pendingFields?.includes('province') && <Button className='hometown-jump text-link' href={pageHref('explore', `province=${encodeURIComponent(person.province)}`)} onClick={() => openPage('explore', `province=${encodeURIComponent(person.province)}`)} aria-label={`浏览${person.province}的将帅名录`}><Icon name='external' /></Button>}
+            </View>
+            <Text className='person-tagline serif'>{person.tagline}</Text>
+            <View className='person-actions'><Button className='primary-button' href={pageHref('card', `id=${person.id}`)} onClick={makeCard}>制作纪念卡<Icon name='arrow' /></Button><Button className={`remember-button ${remembered ? 'remembered' : ''}`} onClick={remember} aria-pressed={remembered}><Icon name={remembered ? 'check' : 'bookmark'} />{remembered ? '已记住这个名字' : '记住这个名字'}</Button></View>
+            <Text className='scope-note'>铭记记录保存在当前设备，可在名录中再次找到。</Text>
+            {!!person.pendingFields?.length && <Text className='missing-data-note'>资料待核实：{person.pendingFields.map(key => missingLabels[key] || key).join('、')}。记载差异与出处见下方说明。</Text>}
+            {!!person.missingFields?.filter(key => !person.pendingFields?.includes(key)).length && <Text className='missing-data-note'>资料待补：{person.missingFields.filter(key => !person.pendingFields?.includes(key)).map(key => missingLabels[key] || key).join('、')}。</Text>}
+          </View>
         </View>
       </View>
-      <Nav className='profile-reading-nav' aria-label='人物档案阅读导航'>{[['profile-biography','生平经历'],['profile-timeline','人生足迹'],['profile-sources','资料出处']].map(([id, label]) => <Button key={id} className={`text-link ${readingSection === id ? 'native-reading-active' : ''}`} aria-current={readingSection === id ? 'location' : undefined} onClick={() => jumpTo(id)}>{label}</Button>)}</Nav>
+      <Nav className='profile-reading-nav' aria-label='人物档案阅读导航'>
+        {[['profile-biography','生平经历'],['profile-timeline','人生足迹'],['profile-sources','资料出处']].map(([id, label]) => <Button key={id} className={`text-link ${readingSection === id ? 'native-reading-active' : ''}`} aria-current={readingSection === id ? 'location' : undefined} onClick={() => jumpTo(id)}>{label}</Button>)}
+        {process.env.TARO_ENV === 'h5' && <Inline className='profile-reading-track' aria-hidden='true'><Inline className='profile-reading-progress' /></Inline>}
+      </Nav>
       <View className='person-reading-layout'>
         <View className='story-column'>
           <Heading2 id='profile-biography' tabIndex={-1} className='story-heading serif'>生平与经历</Heading2>

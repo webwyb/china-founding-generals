@@ -106,15 +106,33 @@ node scripts/python.mjs scripts/build_design_font.py
 
 当前三阶段计划已在NEXT_PHASE.md收敛为元帅专题。新增入门总览维护data/topics/marshals.json的overview（text、sourceUrls），类型为可选以兼容既有上海专题；元帅十人必须齐全，出处必须属于本人正文且登记在sources.json。普通构建仍不联网，不依赖研究缓存。
 
-无头Chrome验收脚本会检查总览、继续入口、人物目录、纪念卡和存储异常，默认输出整合验收docs/reviews/marshals-deployment-2026-11-28/；可通过SHANHE_TOPICS_REVIEW指定新目录。浏览器版本与实际范围记录在该目录browser.json，不覆盖旧的data/testing/topics-browser.json与2026-11-18截图。该脚本不进行真机或真实读者测试。
+无头Chrome验收脚本会检查总览、继续入口、人物目录、纪念卡和存储异常，默认输出到 .cache/museum-review/topics/；可通过SHANHE_TOPICS_REVIEW指定新目录。浏览器版本与实际范围记录在该目录browser.json，不覆盖旧的data/testing/topics-browser.json与2026-11-18截图。该脚本不进行真机或真实读者测试。
 `node scripts/test_topics_browser.mjs` 使用独立的临时Chrome配置和本机临时端口加载 `dist/h5`，检查桌面和窄屏排版、阅读位置、鼠标与键盘操作。默认使用macOS Chrome，可用 `SHANHE_CHROME` 指定其他已安装的Chrome。测试结束后自动关闭临时服务和浏览器。本轮记录见 `QA.md`，读者验证计划见 `NEXT_PHASE.md`。
 
 ## 专题精简改版
 
-src/pages/topics/index.tsx保留专题编辑数据，呈现上直接进入正文；每段来源按URL合并并保留段落定位，年表仍可展开。更多、阅读记录和专题说明沿用原生details／summary与微信Disclosure适配。scripts/test_topics_browser.mjs默认输出reviews/topics-redesign-release-2026-11-28，可用SHANHE_TOPICS_REVIEW调整。该脚本用独立临时Chrome与端口，不操作用户标签页；具体范围见发布验收，不代表手机或读者测试。
+src/pages/topics/index.tsx保留专题编辑数据，呈现上直接进入正文；每段来源按URL合并并保留段落定位，年表仍可展开。更多、阅读记录和专题说明沿用原生details／summary与微信Disclosure适配。scripts/test_topics_browser.mjs默认输出到 .cache/museum-review/topics/，可用 SHANHE_TOPICS_REVIEW 调整。SHANHE_TOPICS_ORIGIN 可指定正式站。该脚本用独立临时Chrome与端口，不操作用户标签页；具体范围见发布验收，不代表手机或读者测试。
 
 ## 2026-11-29 首页人物墙
 
 样式在src/pages/index/home.scss，由app.scss统一引入；H5使用PortraitWall.tsx，小程序只保留静态兼容组件。portraitWall.ts从现有目录固定选取五种军衔各六位，不表示排名；homeStory.ts共享李贞原有正文，避免小程序首页直接引入原图。浏览器布局阶段处理尺寸与焦点，SSR退回普通effect；CSS负责持续位移，不逐帧更新React。
 
-构建后执行node scripts/test_home_browser.mjs，默认证据为docs/reviews/home-release-2026-11-29/local/；SHANHE_HOME_REVIEW可指定目录，SHANHE_HOME_ORIGIN=https://shanhe.binnwu.top可对正式HTTPS站进行隔离浏览器复验。浏览器为新的临时用户目录，不操作用户浏览器；触点和窄视口只是桌面模拟。完整检查仍用npm run check，发布范围以本轮发布验收为准。
+构建后执行node scripts/test_home_browser.mjs，默认证据为 .cache/museum-review/home/；SHANHE_HOME_REVIEW可指定目录，SHANHE_HOME_ORIGIN=https://shanhe.binnwu.top可对正式HTTPS站进行隔离浏览器复验。浏览器为新的临时用户目录，不操作用户浏览器；触点和窄视口只是桌面模拟。完整检查仍用npm run check，发布范围以本轮发布验收为准。
+
+## 同年共读、事件地图与三维地形（2026-11-28）
+
+H5／PC使用独立的 `/topics/atlas/`“时空导览”页面，分别提供同年共读与事件地图；三维地形是事件中的一种视图。元帅专题只保留轻量链接，不再嵌入这些大型功能块。`src/services/topicYears.ts` 仅按专题原有明确单年节点聚合，不由年龄、模糊年代或相邻节点补年份。同年节点不表示人物直接交往；未出现不表示该年没有经历。地图返回入口选择1928年并恢复共读标题焦点，原专题、档案和纪念卡入口继续可用。
+
+空间编辑层位于 `data/spatial/jinggangshan.json`，历史叙述、当代坐标与高程分别保留出处。会师具体日的来源差异存入独立 `pendingFields`，前台只采用1928年4月。两处坐标是当代行政区代表点，砻市用于会师地区定位，茨坪是区域背景观察点；不绘制行军路线，不作为精确旧址或人物到访证据。
+
+两张原始Terrarium PNG、坐标响应及SHA-256随 `data/spatial/evidence/` 保留。`scripts/prepare_terrain.py` 使用项目Python环境，从原始PNG离线重建 `public/spatial/jinggangshan-terrain.json` 的129×129网格（2026-11-29由65×65提高采样密度，不提高源数据精度）。日常运行和检查不联网、不需要地图密钥、不依赖 `.cache`；只有显式 `--refresh` 才重新采集登记的瓦片。来源、坐标系、行方向、编码、采样分辨率和分别适用的许可见 [空间材料说明](../data/spatial/README.md)。
+
+`npm run validate:spatial` 已纳入完整检查，验证共读节点、来源记录、冻结输入和发布JSON哈希，执行离线逐字节地形再生成，并检查地理范围、双线性采样、公里单位和剖面独立斜面／山脊样例。`terrainGeometry.ts`统一平面、三维和101点剖面的采样；距离用haversine计算，不把地理测线当道路或历史路线。
+
+`TerrainWebGL.tsx`仅在事件三维激活后动态导入Three.js和`webglTerrain.ts`，提供WebGL2透视、自由旋转／缩放、总览／地点／剖切视角和当前采样点；默认水平与高程同为公里，显式2倍高程只改变渲染。引擎按需绘制、释放材质／网格／监听，失败或上下文丢失回退Canvas平面图。`TerrainProfile.tsx`提供同源高程曲线、原生键盘range、距离与读数；不推演历史建筑或面貌。地形在打开事件地图后才请求；加载失败可重试，Canvas不可用时仍保留地点选择、剖面读数、文字和出处。
+
+H5构建用`shanhe-optional-terrain-renderer`插件将Three及其controls合为独立可选块，避免Taro将其合入首屏vendors。`validate_seo.mjs`保留普通应用总JS2MB／公共1.2MB预算，另对可选Three块限制原始900KB／gzip240KB并禁止首页和atlas静态HTML预载，报告同时保留全部JS体积。Three许可在`public/licenses/three-MIT.txt`。小程序不导入本模块；保留微信编译检查不是三维小程序适配。
+
+`node scripts/test_terrain_exploration_browser.mjs`独立启动无头桌面Chrome和临时本地服务，验证四个CSS视口、真实WebGL画面、拖动／缩放／剖切、剖面联动／比例读数、空闲渲染、按需网络、原共读／来源／档案返回、HTTP503和上下文创建／丢失恢复。默认保存到`docs/reviews/terrain-exploration-2026-11-29/`；`SHANHE_TERRAIN_REVIEW`指定证据目录，`SHANHE_TERRAIN_BUILD`指定已完成的独立构建副本，避免并行改写dist。`--visual-only`只记录视觉预览，不代表完整回归通过。允许软件WebGL的SwiftShader不等于硬件GPU或真机性能验证。`test_atlas_browser.mjs`默认转发该当前回归，`test_spatial_browser.mjs`保留兼容入口；历史设计轮证据不覆盖。
+
+改版的网页验收脚本和截图见 [展陈改版复核](reviews/museum-2026-12-12/REVIEW.md)。

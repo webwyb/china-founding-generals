@@ -1,0 +1,248 @@
+$ink: #203d43;
+$paper: #f4f7f3;
+$muted: #526a64;
+$red: #a23f32;
+$brass: #b69a69;
+$line: #d5dfd7;
+
+// Keep the atlas and the catalogue of essays visually related. The art ends
+// at the heading so no chapter, date or map marker inherits a landscape.
+.platform-h5 {
+  .topic-index-page, .atlas-main { padding-top: 0; }
+  .topic-index-heading, .atlas-main .atlas-heading {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    margin-bottom: 0;
+    padding: 38px 0 42px;
+    .page-title { font-size: clamp(40px, 4vw, 48px); line-height: 1.4; letter-spacing: .08em; margin: 0; }
+    > p { font-size: 15px; line-height: 1.8; margin-top: 10px; color: $muted; }
+  }
+  .topic-bookplate {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 48%;
+    color: $brass;
+    opacity: .44;
+    pointer-events: none;
+    z-index: -1;
+    mask-image: linear-gradient(90deg, transparent, #000 28%);
+  }
+}
+
+.platform-h5 .topic-index-page {
+  .topic-cover {
+    position: relative;
+    isolation: isolate;
+    border-radius: 6px;
+    background: $ink;
+    box-shadow: inset 6px 0 $brass, 0 12px 30px #203d4314;
+  }
+  .topic-feature {
+    grid-template-columns: minmax(0, 1fr) 42%;
+    padding: clamp(32px, 4vw, 56px);
+    gap: 32px;
+    color: $paper;
+    background: transparent;
+  }
+  .topic-feature .topic-feature-title { font-size: clamp(27px, 3vw, 39px); color: $paper; }
+  .topic-feature-description { color: #e0e9e4; text-wrap: balance; }
+  .topic-feature-copy > .topic-link-meta { color: #e2c89d; font-size: 13px; }
+  .topic-feature-action {
+    border-radius: 3px;
+    padding: 0 18px;
+    margin-top: 24px;
+    gap: 22px;
+    background: $paper;
+    color: $ink;
+    .icon { --icon-size: 17px; }
+  }
+  .topic-feature-portraits { gap: clamp(10px, 1.4vw, 20px); align-items: center; }
+  .topic-feature-figure {
+    padding: clamp(5px, .6vw, 9px);
+    color: $ink;
+    background: $paper;
+    border-radius: 3px;
+    box-shadow: 0 10px 24px #0e242859;
+    &:nth-child(2) { position: relative; bottom: 12px; }
+  }
+  .topic-feature-photo { aspect-ratio: 3 / 4; height: auto; background: #e3e9e3; }
+  .topic-feature-name { display: block; text-align: center; font-size: clamp(14px, 1.35vw, 18px); letter-spacing: .1em; margin-top: 5px; }
+  .topic-shelf-title { margin-top: 44px; font-size: 27px; letter-spacing: .08em; }
+  .topic-links { margin-top: 4px; }
+  .topic-link { gap: 16px; }
+  .topic-link-title, .topic-link-description { text-wrap: balance; }
+  .topic-link > .icon { color: $red; }
+  @media (hover: hover) {
+    .topic-feature:hover .topic-feature-action { background: #f4e3bf; }
+    .topic-link:hover > .icon { transform: translateX(4px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .topic-feature-action { transition: background-color .18s ease; }
+    .topic-link > .icon { transition: transform .18s ease; }
+  }
+}
+
+.platform-h5 .topic-reader {
+  padding-top: 0;
+  .topic-heading {
+    position: relative;
+    isolation: isolate;
+    max-width: none;
+    padding: 24px 0 36px;
+    border-bottom: 1px solid $line;
+    .page-title { font-size: clamp(34px, 3.6vw, 46px); letter-spacing: .05em; }
+  }
+  .topic-bookplate { width: 42%; color: $muted; opacity: .28; mask-image: linear-gradient(90deg, transparent, black 50%, transparent); }
+  .topic-heading-nav { display: flex; align-items: center; gap: 16px; }
+  .topic-heading-nav .scope-note { border-left: 1px solid $line; padding-left: 16px; color: $muted; }
+  .topic-back { color: $red; }
+  .topic-intro { color: $muted; text-wrap: balance; }
+  .topic-reading-layout { grid-template-columns: clamp(184px, 21vw, 230px) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); padding-top: 32px; }
+  .topic-directory {
+    border: 0;
+    padding: 18px 16px 8px;
+    border-radius: 5px;
+    box-shadow: inset 0 3px $brass;
+    background: #e9efe9;
+    scrollbar-width: thin;
+    scrollbar-color: #b5c5b9 transparent;
+  }
+  .topic-directory-title { font-size: 21px; margin-bottom: 3px; letter-spacing: .08em; }
+  .topic-directory-link {
+    font-size: 16px;
+    gap: 12px;
+    min-height: 48px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    color: $ink;
+    &.is-current { color: $paper; background: $ink; box-shadow: none; }
+    &.is-current .icon { color: #e2c89d; }
+  }
+  .topic-directory-photo { flex: 0 0 28px; width: 28px; height: 36px; object-fit: contain; background: $paper; }
+  .topic-directory-toggle[aria-expanded='true'] .icon { transform: rotate(180deg); }
+  .topic-article { max-width: 760px; }
+  .topic-entry:first-child { border-top: 0; padding-top: 0; }
+  .topic-entry-heading { gap: 28px; }
+  .topic-portrait {
+    width: 108px;
+    height: 140px;
+    flex-basis: 108px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid $line;
+    box-shadow: 0 5px 16px #203d4317;
+  }
+  .topic-person-name { font-size: 36px; letter-spacing: .08em; }
+  .topic-focus { color: $muted; font-size: 20px; }
+  .topic-references { background: #e9efe9; border-radius: 4px; padding: 2px 16px; }
+  .topic-references > .topic-sources-toggle { color: $ink; width: 100%; }
+  .topic-source-count { margin-left: auto; color: $muted; }
+  .topic-entry-actions { border: 0; margin-top: 0; }
+  .topic-archive-link { color: $red; }
+  @media (hover: hover) {
+    .topic-directory-link:not(.is-current):hover { background: #fff9; }
+  }
+}
+
+.platform-h5 .atlas-main {
+  .atlas-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid $line; margin-bottom: 28px; }
+  .atlas-tabs { border: 0; margin: 0; }
+  .atlas-tab { font-size: 21px; padding: 8px 0; }
+  .atlas-topic-link { color: $muted; .icon { --icon-size: 16px; } }
+  .same-year-title { font-size: 29px; }
+  .same-year-controls { border: 0; padding: 22px 0 0; margin-bottom: 32px; }
+  .same-year-quick {
+    width: 100%;
+    justify-content: space-between;
+    background: linear-gradient($line, $line) center / calc(100% - 44px) 1px no-repeat;
+  }
+  .same-year-shortcut {
+    font-size: 20px;
+    background: $paper;
+    padding: 0 18px;
+    border-radius: 3px;
+    border: 1px solid $line;
+    &[aria-pressed='true'] { background: $red; color: #fff; border-color: $red; }
+  }
+  .same-year-date {
+    background: $ink;
+    color: $paper;
+    border-radius: 5px;
+    box-shadow: inset 0 3px $brass;
+    align-self: start;
+    padding: 16px;
+  }
+  .same-year-layout { grid-template-columns: 196px minmax(0, 1fr); gap: 36px; }
+  .same-year-count, .same-year-picker { color: #d5dfd7; }
+  .same-year-select { border-radius: 3px; }
+  .same-year-stepper .text-link { color: $paper; }
+  .same-year-date :focus-visible { outline-color: #e2c89d; }
+  @media (min-width: 761px) {
+    .same-year-select { width: 100%; }
+    .same-year-stepper { margin-top: 6px; gap: 0 6px; justify-content: space-between; }
+    .same-year-stepper .text-link { gap: 3px; }
+    .same-year-stepper .icon { --icon-size: 14px; }
+  }
+  .same-year-prose { text-wrap: balance; }
+  .same-year-portrait { padding: 4px; background: white; box-shadow: 0 2px 12px #203d431a; }
+  .same-year-actions > .text-link { color: $red; }
+  .journey-visual { border-radius: 5px; box-shadow: 0 4px 20px #203d4314; }
+  .terrain-preset, .terrain-webgl-label, .terrain-webgl-north { border-radius: 3px; }
+  .terrain-preset[aria-pressed='true'] { color: $paper; border-color: $ink; background: $ink; }
+  @media (hover: hover) {
+    .same-year-shortcut:hover { border-color: $red; }
+  }
+}
+
+@media (max-width: 760px) {
+  .platform-h5 {
+    .topic-index-heading, .atlas-main .atlas-heading {
+      padding: 22px 0 34px;
+      .page-title { font-size: 32px; }
+      > p { font-size: 13px; margin-top: 6px; }
+    }
+    .topic-index-page {
+      .topic-cover { box-shadow: inset 0 3px $brass, 0 8px 22px #203d4312; }
+      .topic-bookplate { width: 100%; top: 0; bottom: auto; mask-image: none; }
+      .topic-feature { grid-template-columns: 1fr; gap: 20px; padding: 28px 20px 22px; }
+      .topic-feature-portraits { grid-row: 1; width: 100%; max-width: 320px; margin: 0 auto; gap: 12px; }
+      .topic-feature-figure { padding: 4px; &:nth-child(2) { bottom: 7px; } }
+      .topic-feature-name { font-size: 13px; margin-top: 3px; }
+      .topic-feature .topic-feature-title { margin-top: 5px; font-size: clamp(22px, 6.8vw, 30px); }
+      .topic-feature-action { margin-top: 14px; }
+      .topic-shelf-title { font-size: 23px; margin-top: 30px; }
+    }
+    .topic-reader {
+      .topic-heading { padding: 12px 0 20px; border: 0; }
+      .topic-heading .page-title { font-size: clamp(26px, 7.6vw, 32px); margin: 8px 0; letter-spacing: .02em; }
+      .topic-bookplate { display: none; }
+      .topic-reading-layout { padding-top: 0; }
+      .topic-directory { padding: 0 12px; box-shadow: inset 0 2px $brass, 0 3px 8px #203d430a; }
+      .topic-directory-toggle { color: $ink; }
+      .topic-current-name { color: $red; }
+      .topic-directory-panel { padding: 2px 0 10px; }
+      .topic-directory-names { gap: 2px 8px; }
+      .topic-directory-link { padding-inline: 8px; font-size: 14px; gap: 6px; }
+      .topic-entry:first-child { padding-top: 24px; }
+      .topic-entry-heading { gap: 16px; margin-bottom: 18px; }
+      .topic-portrait { width: 78px; height: 102px; flex-basis: 78px; padding: 4px; }
+      .topic-person-name { font-size: 29px; }
+      .topic-focus { font-size: 17px; }
+      .topic-references { padding-inline: 12px; }
+    }
+    .atlas-main {
+      .atlas-toolbar { margin-bottom: 16px; }
+      .atlas-tabs { gap: 18px; }
+      .atlas-tab { font-size: 17px; }
+      .atlas-topic-link { gap: 4px; }
+      .same-year-title { font-size: 24px; }
+      .same-year-controls { padding: 12px 0 0; margin-bottom: 16px; }
+      .same-year-shortcut { font-size: 16px; padding: 0 clamp(3px, 1.2vw, 10px); }
+      .same-year-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .same-year-date { padding: 14px 14px 4px; }
+      .same-year-stepper { justify-content: space-between; }
+    }
+  }
+}

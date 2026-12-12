@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "derivedAt": "2026-11-29",
+  "method": "Offline data and pure-service validation. Not a browser, mobile-device or historical-certification test.",
+  "grid": {
+    "width": 129,
+    "height": 129,
+    "samples": 16641,
+    "minElevation": 199,
+    "maxElevation": 1764,
+    "sha256": "ff00efb3bcf47767ba196a11c3652d3023e5021590627c3b75d84d9ccacfbdb0"
+  },
+  "sourcePixelMetresAtCentre": 136.6,
+  "gridSpacingMetresAtCentre": {
+    "eastWest": 241,
+    "northSouth": 243.5
+  },
+  "profile": {
+    "start": "longshi",
+    "end": "ciping",
+    "samples": 101,
+    "distanceKm": 25.9944290498039,
+    "startElevation": 230.23272837874802,
+    "endElevation": 828.3216571448579,
+    "minElevation": 230.23272837874802,
+    "maxElevation": 1308.9975346026383,
+    "ascent": 2016.598322451415,
+    "descent": 1418.509393685305
+  },
+  "interpretation": "Derived profile of the local geographic segment between contemporary area representative points, not a road, travel estimate, historical route, field survey, or causal explanation of an event. Denser display sampling does not improve measurement accuracy."
+}

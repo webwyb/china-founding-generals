@@ -32,7 +32,8 @@
     "validate:weapp": "node scripts/validate_weapp.mjs",
     "check:weapp": "npm run typecheck && npm run build:weapp && npm run validate:weapp",
     "validate:weapp:online": "node scripts/validate_weapp_online.mjs",
-    "validate:topics": "node scripts/validate_topics.mjs"
+    "validate:topics": "node scripts/validate_topics.mjs",
+    "validate:spatial": "node scripts/validate_spatial.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -46,7 +47,8 @@
     "aegis-web-sdk": "1.41.17",
     "qrcode-generator": "2.0.4",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
@@ -60,6 +62,7 @@
     "@types/node": "^22.9.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "4.3.4",
     "babel-preset-taro": "4.3.2",
     "esbuild": "0.21.5",

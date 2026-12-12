@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "topic": "marshals",
+  "years": 24,
+  "spatialEvent": "jinggangshan",
+  "grid": {
+    "width": 129,
+    "height": 129,
+    "samples": 16641,
+    "minElevation": 199,
+    "maxElevation": 1764,
+    "sha256": "ff00efb3bcf47767ba196a11c3652d3023e5021590627c3b75d84d9ccacfbdb0"
+  },
+  "checks": [
+    "明确单年节点聚合、顺序与来源一致",
+    "模糊日期、缺失事实及出处不进入同年视图",
+    "同人多节点、待核实标记与不修改输入",
+    "空资料和默认年份可恢复",
+    "原始DEM与坐标SHA-256、发布网格哈希",
+    "离线逐字节再生成16641个高程",
+    "历史/坐标/地形来源分开、具体会师日差异保留",
+    "地理范围、北南行顺序、双线性采样与公里单位",
+    "无效网格拒绝、正交相机长度与旋转",
+    "球面距离单位、零值、对称与经度周期",
+    "已知斜面／山脊剖面、端点、高差守恒与越界拒绝"
+  ],
+  "method": "Offline data and pure-service validation. Not a browser, mobile-device or historical-certification test."
+}

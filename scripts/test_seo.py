@@ -99,10 +99,16 @@ resources = versions[0]
 assert len(list(resources.glob('*.json'))) == 1615
 search_index = json.loads((resources / 'search.json').read_text(encoding='utf-8'))
 assert set(search_index) == {person['id'] for person in people}
-expected_urls = {ORIGIN + path for path in ('/', '/generals/', '/people/', '/about/')}
+expected_urls = {ORIGIN + path for path in ('/', '/generals/', '/people/', '/about/', '/topics/atlas/')}
 topics = [json.loads(file.read_text(encoding='utf-8')) for file in (ROOT / 'data/topics').glob('*.json') if file.name != 'sources.json']
 expected_urls.add(ORIGIN + '/topics/')
 topic_index = audit(OUTPUT / 'topics/index.html', ORIGIN + '/topics/')
+atlas = audit(OUTPUT / 'topics/atlas/index.html', ORIGIN + '/topics/atlas/')
+assert atlas.h1s == ['时空导览']
+assert '同年共读' in ''.join(atlas.text)
+assert '/topics/marshals/' in atlas.links
+assert 'id="shared-year"' in (OUTPUT / 'topics/atlas/index.html').read_text(encoding='utf-8')
+assert 'id="shared-year"' not in (OUTPUT / 'topics/marshals/index.html').read_text(encoding='utf-8')
 for topic in topics:
     url = ORIGIN + '/topics/' + topic['id'] + '/'
     doc = audit(OUTPUT / 'topics' / topic['id'] / 'index.html', url)
@@ -151,7 +157,7 @@ for person in people:
     assert ('image' in entity) == (not person.get('portraitMissing', False))
     assert '/people/' in doc.links and '/generals/' in doc.links
 
-for path in ('/', '/generals/', '/people/', '/about/'):
+for path in ('/', '/generals/', '/people/', '/about/', '/topics/atlas/'):
     doc = audit(OUTPUT / path.lstrip('/') / 'index.html', ORIGIN + path)
     if path == '/people/':
         assert {f'/people/{person["id"]}/' for person in people}.issubset(doc.links)

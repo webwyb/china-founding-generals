@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const output = resolve(root, 'dist/h5'), evidence = resolve(root, process.env.SHANHE_TOPICS_REVIEW || 'docs/reviews/topics-redesign-release-2026-11-28')
+const output = resolve(root, 'dist/h5'), evidence = resolve(root, process.env.SHANHE_TOPICS_REVIEW || '.cache/museum-review/topics')
 let origin
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms))
 const directory = await mkdtemp(resolve(tmpdir(), 'shanhe-topic-chrome-'))
@@ -26,7 +26,7 @@ try {
     } catch { response.writeHead(404); response.end('Not found') }
   })
   await new Promise((yes, no) => { server.once('error', no); server.listen(0, '127.0.0.1', yes) })
-  origin = 'http://127.0.0.1:' + server.address().port
+  origin = process.env.SHANHE_TOPICS_ORIGIN || 'http://127.0.0.1:' + server.address().port
   const binary = process.env.SHANHE_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
   chrome = spawn(binary, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${directory}`, '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' })
   chrome.once('error', error => exceptions.push(error.message))
@@ -178,15 +178,15 @@ try {
   assert.ok(about.includes('阅读顺序')&&about.includes('不表示排名'))
   const mail = await evaluate(`document.querySelector('.topic-feedback-link').getAttribute('href')`)
   assert.ok(new URL(mail).searchParams.get('body').includes('/topics/marshals/'))
-  assert.equal(await evaluate(`document.querySelector('.topic-atlas-link')`),null)
-  notes.push({check:'范围说明与反馈草稿可用，不链接尚未发布的时空导览；未发送邮件'})
+  assert.equal(await evaluate(`document.querySelector('.topic-atlas-link').getAttribute('href')`),'/topics/atlas/')
+  notes.push({check:'范围说明仍可展开查阅，反馈草稿与时空导览入口保留；未发送邮件'})
   await navigate('/topics/shanghai/')
   const pending = await evaluate(`(()=>{const e=[...document.querySelectorAll('.topic-entry')].find(e=>e.textContent.includes('宋庆龄'));return {text:e.textContent,note:[...e.querySelectorAll('.historical-note')].every(n=>n.getClientRects().length>0)}})()`)
   assert.ok(pending.text.includes('故居入住年份存在来源差异')&&pending.note)
   notes.push({check:'地方专题地点关系及宋庆龄日期差异保持可见'})
   assert.deepEqual(exceptions, [], '运行时未捕获异常')
   const browser = await send('Browser.getVersion')
-  const report = { status: 'passed', checkedAt: new Date().toISOString(), browser, method: 'Isolated headless desktop Chrome through CDP with actual DOM/layout, DOM and pointer clicks, application navigation, local storage and keyboard input. No touch hardware, mobile device, WeChat, screen reader, production visit or reader study.', notes, exceptions }
+  const report = { status: 'passed', checkedAt: new Date().toISOString(), origin, browser, method: 'Isolated headless desktop Chrome through CDP with actual DOM/layout, DOM and pointer clicks, application navigation, local storage and keyboard input. No touch hardware, mobile device, WeChat, screen reader, production visit or reader study.', notes, exceptions }
   await writeFile(resolve(evidence, 'browser.json'), JSON.stringify(report, null, 2) + '\n')
   console.log(`无头Chrome专题验收通过：${notes.length}项观察；截图和browser.json保存在本轮目录。未执行手机、微信真机或真实读者验证。`)
 } finally {

@@ -299,3 +299,9 @@ Chrome本地H5首页与微信开发者工具首页已实际观察新品牌和图
 应用743608bac66cd0e6a339be68b4a428b832294d88已正常快进推送main并发布，正式地址https://shanhe.binnwu.top/。H5工作流46169824249检查与deploy均success，COS素材46169824293 success，正式version.json的SHA／run／attempt1一致。正式站独立桌面Chrome首页30项、专题52项及19个HTTPS入口、1627条站点地图、30幅首页肖像与字体源文件哈希／CORS复验通过。证据、实际截图与执行边界见reviews/home-release-2026-11-29/REVIEW.md和production/。
 
 本次只发布首页及三轮交互打磨。原工作区的时空导览、三维地形、依赖和接收器开发没有纳入；正式站不生成未上线入口。原工作区的分支、索引和未提交文件保留。使用既有SSH Git身份发布，没有修改服务器权限、Nginx、证书或接收器；GitHub集成写权限不足与HTTPS凭据问题已通过既有Git发布通道处理。没有新增手机／微信真机、读屏、其他引擎或真实读者测试。
+
+## 2026-12-13 网页展陈改版发布准备
+
+发布分支 `codex/museum-release-20261213` 基于远程 `432f1ce`。此次涵盖首页、名录、专题和十位元帅正文、时空导览、档案、纪念卡、全部档案与说明页。保留原有人物资料和待核实字段。导览使用 [独立专题路径](https://shanhe.binnwu.top/topics/atlas/)，无需新增服务器目录规则。地形数据和来源见 [空间阅读](SPATIAL_READING.md)。原开发目录的分支与暂存区保持原状。
+
+完整检查、离线发布包和隔离 Chrome 复测结果见 [改版复核](reviews/museum-2026-12-12/REVIEW.md)。运行网页部署和素材同步后，比对 [正式版本](https://shanhe.binnwu.top/version.json) 的 SHA、run 与 attempt。线上复测可设置 SHANHE_HOME_ORIGIN 和 SHANHE_TOPICS_ORIGIN，导览故障注入只对本地构建执行。没有进行手机、微信真机或真实读者测试。

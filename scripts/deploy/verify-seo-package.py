@@ -68,10 +68,12 @@ with tempfile.TemporaryDirectory(prefix='shanhe-seo-release-') as folder:
                    for file in (ROOT / 'data/topics').glob('*.json') if file.name != 'sources.json')]
     for path in topic_pages:
         assert (extracted / path).read_bytes() == (build / path).read_bytes()
+    atlas_page = Path('topics/atlas/index.html')
+    assert (extracted / atlas_page).read_bytes() == (build / atlas_page).read_bytes()
     for resource in runtime.glob('*.json'):
         assert (extracted / resource.relative_to(build)).read_bytes() == resource.read_bytes()
     report = {'status': 'passed', 'profileHtmlAccepted': len(people), 'socialImagesOnCos': photos,
-              'brandFallbackImages': fallback_images, 'topicHtmlAccepted': len(topic_pages),
+              'brandFallbackImages': fallback_images, 'topicHtmlAccepted': len(topic_pages), 'atlasHtmlAccepted': 1,
               'archiveBytes': archive.stat().st_size, 'archiveFormat': 'xz', 'assets': len(assets), 'runtimeJsonAccepted': 1615,
               'method': 'Production-style URL rewrite and code archive in temporary copied build; extracted by repository receive.py. No cloud upload, server mutation, installed-receiver update or production deployment.'}
 (ROOT / 'data/testing/seo-release-2026-11-17.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

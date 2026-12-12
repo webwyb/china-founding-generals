@@ -12,10 +12,11 @@ import { pageHref } from '../services/personLinks'
 import { siteCompliance } from '../services/compliance'
 import { navigate, navigationPending, subscribeNavigation } from '../services/navigation'
 
-const logicalRoute = (route = '') => route.startsWith('/people/') ? 'pages/person/index' : route.replace(/^\//, '').replace(/^generals\/?$/, 'pages/explore/index').replace(/^card\/?$/, 'pages/card/index').replace(/^topics(?:\/.*)?$/, 'pages/topics/index')
+const logicalRoute = (route = '') => route.startsWith('/people/') ? 'pages/person/index' : route.replace(/^\//, '').replace(/^generals\/?$/, 'pages/explore/index').replace(/^card\/?$/, 'pages/card/index').replace(/^topics\/atlas\/?$/, 'pages/atlas/index').replace(/^topics(?:\/.*)?$/, 'pages/topics/index')
 
-export function openPage(page: 'index' | 'explore' | 'person' | 'card' | 'topics', query = '') {
+export function openPage(page: 'index' | 'explore' | 'person' | 'card' | 'topics' | 'atlas', query = '') {
   if (process.env.TARO_ENV === 'h5' && typeof document !== 'undefined') return navigate(page, query)
+  if (page === 'atlas' && process.env.TARO_ENV !== 'h5') return Promise.resolve()
   const url = process.env.TARO_ENV === 'h5' ? pageHref(page, query) : `/pages/${page}/index${query ? `?${query}` : ''}`
   const pages = Taro.getCurrentPages()
   if (page === 'index' || page === 'explore') {
@@ -88,13 +89,17 @@ export default function Shell({ children, active = 'index', fixedActions = false
           <BrandMark />
           <View className='brand-wordmark'><Text className='brand-title serif'>{BRAND_NAME}</Text><Text className='brand-subtitle'>人物 · 地方 · 历史</Text></View>
         </Button>
-        <View className='header-nav'>
+        <Nav className='header-nav' aria-label='主导航'>
           <Button href='/' className={`nav-item ${active === 'index' ? 'active' : ''}`} aria-current={active === 'index' ? 'page' : undefined} onClick={home}>纪念馆</Button>
           <Button href='/generals/' className={`nav-item ${active === 'explore' ? 'active' : ''}`} aria-current={active === 'explore' ? 'page' : undefined} onClick={() => returnTo('explore')}>将帅名录</Button>
           <Button href='/topics/' className={`nav-item ${active === 'topics' ? 'active' : ''}`} aria-current={active === 'topics' ? 'page' : undefined} onClick={() => openPage('topics')}>人物专题</Button>
-          <Button href='/about/' className='nav-item nav-about' onClick={() => setAbout(true)}>关于纪念馆</Button>
-        </View>
-        {showTagline && <Text className='header-date'>{BRAND_TAGLINE}</Text>}
+          {process.env.TARO_ENV === 'h5' && <Button href='/topics/atlas/' className={`nav-item ${active === 'atlas' ? 'active' : ''}`} aria-current={active === 'atlas' ? 'page' : undefined} onClick={() => openPage('atlas')}>时空导览</Button>}
+          <Button href='/about/' className={`nav-item nav-about ${active === 'about' ? 'active' : ''}`} aria-current={active === 'about' ? 'page' : undefined} onClick={() => setAbout(true)}>关于纪念馆</Button>
+        </Nav>
+        {process.env.TARO_ENV === 'h5' ? <div className='museum-tools'>
+          <Button className='museum-search' href='/generals/?focus=search' aria-label='搜索将帅' onClick={() => openPage('explore', 'focus=search')}><Icon name='search' /></Button>
+          <Button className='museum-saved' href='/generals/?focus=remembered' onClick={() => openPage('explore', 'focus=remembered')}><Icon name='bookmark' />我的铭记</Button>
+        </div> : showTagline && <Text className='header-date'>{BRAND_TAGLINE}</Text>}
       </View>
     </View>
     {children}

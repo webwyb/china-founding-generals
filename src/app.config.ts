@@ -7,7 +7,8 @@ export default defineAppConfig({
     'pages/card/index',
     'pages/directory/index',
     'pages/about/index',
-    'pages/topics/index'
+    'pages/topics/index',
+    'pages/atlas/index'
   ],
   window: {
     navigationStyle: 'custom',

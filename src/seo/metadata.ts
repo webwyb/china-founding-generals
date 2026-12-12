@@ -3,7 +3,7 @@ import { topicPath, type Topic } from '../data/topics'
 import type { Person } from '../data/people'
 import { PUBLIC_SITE_URL, personPath } from '../services/personLinks'
 
-export type SeoPage = 'index' | 'explore' | 'person' | 'card' | 'directory' | 'about' | 'topics' | 'missing'
+export type SeoPage = 'index' | 'explore' | 'person' | 'card' | 'directory' | 'about' | 'topics' | 'atlas' | 'missing'
 export interface PageMetadata {
   title: string
   description: string
@@ -46,6 +46,11 @@ export function pageMetadata(page: SeoPage, person?: Person, topic?: Topic): Pag
     description = topic?.intro || '从军校、后方供给、会师与城市工作读开国将帅，也可循上海地方专题认识一座城市中的人物。每节附资料出处。'
     path = topicPath(topic?.id)
   }
+  if (page === 'atlas') {
+    title = '时空导览｜同年人物与山河事件｜名在山河'
+    description = '沿着年份和地点阅读历史：对照十位元帅同一年的经历，进入井冈山会师事件地图，结合有出处的当代地形理解区域位置。'
+    path = '/topics/atlas/'
+  }
   if (missing) {
     title = '未找到这份档案｜名在山河'
     description = '未找到这份人物档案，可返回将帅名录按姓名、军衔或家乡查找。'
@@ -59,7 +64,7 @@ export function pageMetadata(page: SeoPage, person?: Person, topic?: Topic): Pag
     ...(personImage ? { image: personImage } : {})
   } : undefined
   const pageEntity = {
-    '@type': page === 'directory' || page === 'explore' || page === 'topics' ? 'CollectionPage' : page === 'about' ? 'AboutPage' : 'WebPage',
+    '@type': page === 'directory' || page === 'explore' || page === 'topics' || page === 'atlas' ? 'CollectionPage' : page === 'about' ? 'AboutPage' : 'WebPage',
     ...(canonical ? { '@id': `${canonical}#webpage`, url: canonical } : {}),
     name: title, description, inLanguage: 'zh-CN', isPartOf: { '@id': website['@id'] },
     ...(entity ? { mainEntity: entity, citation: person!.sources.map(source => ({ '@type': 'CreativeWork', name: source.title, url: source.url })) } : {})

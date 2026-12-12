@@ -1,0 +1,201 @@
+$ink: #203d43;
+$red: #a23f32;
+$muted: #526a64;
+$line: #d5dfd7;
+$brass: #b69a69;
+
+.platform-h5 .catalogue-page {
+  .explore-intro {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    margin: 0;
+    padding: 38px 0 42px;
+  }
+  .page-title { margin: 0; font-size: clamp(40px, 4vw, 48px); line-height: 1.4; letter-spacing: .08em; }
+  .page-description { margin-top: 10px; color: $muted; line-height: 1.8; }
+
+  .catalogue-tools {
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 38%);
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid $line;
+  }
+  .catalogue-tabs { margin: 0; border: 0; }
+  .catalogue-tabs .ui-button { padding: 0; min-height: 74px; font-size: 16px; }
+  .catalogue-tabs .ui-button.selected { color: $red; font-weight: 500; }
+  .catalogue-tabs .ui-button > :last-child { font-size: 12px; color: $muted; font-variant-numeric: tabular-nums; }
+  .search-bar { background-color: #fff; min-height: 46px; border-radius: 5px; gap: 10px; padding: 0 12px 0 16px; }
+  .search-input { height: 44px; }
+  .search-input::placeholder { opacity: 1; color: $muted; font-size: 14px; }
+  .search-clear { margin-right: -8px; }
+
+  .directory-filters { margin: 0; padding: 9px 0; border-bottom: 1px solid $line; }
+  .filter-row { gap: 22px; padding: 2px 0; border: 0; }
+  .filter-label { color: $muted; font-size: 14px; letter-spacing: .08em; }
+  .filter-options { gap: 2px 6px; }
+  .filter-button { justify-content: center; min-width: 58px; color: $ink; padding: 4px 12px; border-radius: 4px; }
+  .filter-button.selected {
+    color: #fff;
+    background-color: $ink;
+    background-clip: padding-box;
+    border-block: 5px solid transparent;
+    border-radius: 5px / 9px;
+    padding-block: 0;
+  }
+  .region-filter-count { font-size: 11px; opacity: .85; font-variant-numeric: tabular-nums; }
+  .region-expand-button { color: $red; font-size: 13px; white-space: nowrap; }
+
+  .results-heading { margin: 18px 0 16px; gap: 16px; min-height: 44px; }
+  .results-heading > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-right: auto; }
+  .results-title { font-size: 24px; letter-spacing: .04em; line-height: 1.5; text-wrap: balance; }
+  .results-count { margin: 0; font-size: 13px; color: $muted; }
+  .clear-filters { color: $red; gap: 5px; }
+  .catalogue-layout {
+    flex-shrink: 0;
+    display: flex;
+    padding: 2px;
+    border-radius: 5px;
+    background: #e5ece6;
+  }
+  .catalogue-layout .ui-button {
+    --icon-size: 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: $muted;
+  }
+  .catalogue-layout .ui-button[aria-pressed='true'] { background: white; box-shadow: 0 1px 5px #203d4317; color: $ink; }
+  .empty-copy { text-wrap: balance; }
+  .empty-state > .icon { color: $red; }
+  .empty-state .primary-button { border-radius: 4px; }
+  &.catalogue-no-memories {
+    .search-bar, .directory-filters, .results-heading, .directory-end { display: none; }
+    .empty-state { padding: clamp(44px, 10vh, 100px) 0; }
+  }
+
+  // Both views use the same anchors and original, uncropped photographs.
+  .directory-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 22px; }
+  .tile-photo {
+    --mat: 10px;
+    border-radius: 3px;
+    background: #e8ede6;
+    border: 1px solid #fff;
+    outline: 1px solid rgba($brass, .42);
+    box-shadow: 0 4px 10px -6px #203d434d;
+    transition: outline-color .18s, box-shadow .18s;
+  }
+  .portrait-image { inset: var(--mat); width: calc(100% - 2 * var(--mat)); height: calc(100% - 2 * var(--mat)); }
+  .tile-caption { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+  .tile-name { font-size: 25px; letter-spacing: .05em; line-height: 1.45; text-wrap: balance; }
+  .tile-rank {
+    margin: 0;
+    border: 1px solid rgba($red, .45);
+    color: $red;
+    border-radius: 2px;
+    padding: 1px 5px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .tile-arrow { margin-left: auto; --icon-size: 16px; }
+  .tile-hometown { font-size: 13px; color: $muted; text-wrap: balance; }
+  .tile-story { margin-top: 7px; color: $ink; line-height: 1.8; }
+
+  .directory-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+    .person-tile {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 60px minmax(150px, 18%) 25% 1fr;
+      gap: 0 22px;
+      padding: 14px 6px;
+      border-bottom: 1px solid $line;
+    }
+    .tile-photo { --mat: 3px; aspect-ratio: 4 / 5; }
+    .portrait-status { left: 0; bottom: 0; width: 100%; padding: 1px; text-align: center; }
+    .tile-caption, .tile-hometown, .tile-story { margin: 0; }
+    .tile-name { font-size: 21px; }
+    .tile-arrow { display: none; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .catalogue-tabs .ui-button:hover, .catalogue-layout .ui-button:hover, .person-tile:hover .tile-name { color: $red; }
+    .person-tile:hover .tile-photo { outline-color: $red; box-shadow: 0 5px 16px -6px #203d4352; }
+    .directory-list .person-tile:hover { background-color: #ebf0eb; }
+  }
+  @media (min-width: 1101px) and (max-height: 840px) {
+    .explore-intro { padding: 20px 0 24px; }
+    .catalogue-tabs .ui-button { min-height: 60px; }
+    .directory-filters { padding-block: 5px; }
+    .results-heading { margin: 9px 0 12px; }
+    .directory-gallery .tile-photo { max-height: max(186px, 28vh); }
+    .directory-gallery .tile-caption { margin-top: 9px; }
+  }
+  @media (max-width: 1100px) {
+    .directory-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 18px; }
+    .filter-button { padding-inline: 8px; min-width: 48px; }
+    .tile-arrow { display: none; }
+    .tile-name { font-size: 22px; }
+  }
+  @media (max-width: 900px) {
+    .directory-list {
+      .person-tile { grid-template-columns: 72px minmax(0, 1fr) 48%; gap: 4px 16px; }
+      .tile-caption { align-self: end; }
+      .tile-hometown { align-self: start; }
+      .tile-photo, .tile-story { grid-row: 1 / span 2; }
+      .tile-story { grid-column: 3; }
+    }
+  }
+  @media (max-width: 760px) {
+    .explore-intro { padding: 22px 0 34px; }
+    .page-title { font-size: 32px; }
+    .page-description { margin-top: 6px; }
+    .catalogue-tools { grid-template-columns: minmax(0, 1fr); gap: 14px; border: 0; }
+    .catalogue-tabs { border-bottom: 1px solid $line; gap: 22px; }
+    .catalogue-tabs .ui-button { font-size: 14px; gap: 6px; min-height: 48px; }
+    .search-bar { padding-left: 12px; }
+    .filter-row { gap: 10px; }
+    .filter-label { font-size: 12px; letter-spacing: 0; }
+    .filter-options { gap: 0 2px; }
+    .filter-button, .region-expand-button { min-width: 44px; padding-inline: 6px; font-size: 13px; gap: 3px; }
+    .region-filter-count { font-size: 10px; }
+    .results-heading { margin: 9px 0 12px; gap: 10px; }
+    .results-heading > p { gap: 0 8px; }
+    .results-title { font-size: 20px; letter-spacing: 0; }
+    .results-count { font-size: 12px; }
+    .catalogue-layout .ui-button { padding-inline: 8px; }
+    .directory-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 15px; }
+    .tile-caption { margin-top: 10px; gap: 3px 7px; }
+    .tile-photo { --mat: 6px; }
+    .tile-rank { font-size: 11px; padding-inline: 4px; }
+    .tile-hometown { margin-top: 4px; font-size: 12px; line-height: 1.7; }
+    .tile-story { margin-top: 6px; font-size: 13px; }
+  }
+  @media (max-width: 580px) {
+    .directory-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .catalogue-layout .ui-button > span { display: none; }
+    .directory-list {
+      .person-tile { grid-template-columns: 80px minmax(0, 1fr); gap: 4px 14px; padding-inline: 0; }
+      .tile-photo { grid-row: 1 / span 3; align-self: start; }
+      .tile-story { grid-column: 2; grid-row: 3; }
+    }
+  }
+  @media (max-width: 374px) {
+    .filter-row { gap: 4px; margin-inline: -8px; }
+    .filter-options { gap: 0; }
+    .filter-button, .region-expand-button { font-size: 12px; padding-inline: 4px; }
+    .catalogue-tabs { gap: 14px; }
+    .results-heading { gap: 6px; }
+    .results-title { font-size: 17px; }
+    .tile-name { font-size: 19px; }
+    .directory-list .person-tile { grid-template-columns: 64px minmax(0, 1fr); }
+  }
+}

@@ -16,6 +16,8 @@ import Icon from '../../components/Icon'
 import Portrait from '../../components/Portrait'
 import PortraitWall from '../../components/PortraitWall'
 import { TopicLinks } from '../../components/TopicLinks'
+import Frontispiece from './Frontispiece'
+import Landscape from '../../components/Landscape'
 
 const provinceCounts = new Map<string, number>()
 for (const person of people) provinceCounts.set(person.province, (provinceCounts.get(person.province) || 0) + 1)
@@ -28,13 +30,13 @@ export default function Index() {
   const [selected, setSelected] = useState(portraitWallPeople[0])
   return <Shell showTagline={false}><Main className='home-front'>
     <Section className='home-flow-hero'>
-      <View className='home-flow-copy'>
+      {process.env.TARO_ENV === 'h5' ? <Frontispiece /> : <View className='home-flow-copy'>
         <Text className='home-flow-intro'>开国将帅数字纪念馆</Text>
         <Heading className='home-flow-title serif'>名字留在山河，<Inline>记忆有其来处。</Inline></Heading>
         <Paragraph className='home-flow-description'>从一张面孔，走近一个名字。<Inline>再从一个名字，读到他的来路。</Inline></Paragraph>
         <Button className='primary-button home-flow-enter' href='/generals/' onClick={() => openPage('explore')}>寻找一个名字<Icon name='search' /></Button>
         <Text className='home-flow-scope'>完整姓名名录收录 {people.length.toLocaleString()} 位开国将帅</Text>
-      </View>
+      </View>}
       <PortraitWall onSelect={setSelected} />
       <View className='home-flow-selected'>
         <View className='home-selected-heading'><Text className='home-selected-name serif'>{selected.name}</Text><Text className='home-selected-rank'>{selected.rank}</Text><Button className='text-link' href={personPath(selected.id)} onClick={() => openPage('person', `id=${selected.id}`)}>走近这位人物<Icon name='arrow' /></Button></View>
@@ -54,11 +56,16 @@ export default function Index() {
     <Section className='home-reading' aria-labelledby='home-reading-title'>
       <View className='home-section-heading'><Heading2 id='home-reading-title' className='home-section-title serif'>沿着专题，继续读</Heading2><Button className='text-link' href='/topics/' onClick={() => openPage('topics')}>全部人物专题<Icon name='arrow' /></Button></View>
       <TopicLinks items={homeTopics.slice(0, 2)} />
+      {process.env.TARO_ENV === 'h5' && <Button className='text-link home-flow-atlas' href='/topics/atlas/' onClick={() => openPage('atlas')}><Icon name='compass' /><span>沿着年份与地点，走进时空导览</span><Icon name='arrow' /></Button>}
     </Section>
 
     <Section className='home-origins' aria-labelledby='home-origins-title'>
       <View className='home-origins-copy'><Heading2 id='home-origins-title' className='home-section-title serif'>从你的家乡出发</Heading2><Paragraph>看看哪些名字，与你来自同一片土地。</Paragraph><Button className='text-link' href={pageHref('explore', 'focus=hometown')} onClick={() => openPage('explore', 'focus=hometown')}>选择更多地方<Icon name='arrow' /></Button></View>
-      <View className='home-origin-links'>{provinces.map(province => <Button key={province} className='home-origin-link' href={pageHref('explore', `province=${encodeURIComponent(province)}`)} onClick={() => openPage('explore', `province=${encodeURIComponent(province)}`)}><Text className='serif'>{province}</Text><Icon name='arrow' /></Button>)}</View>
+      <View className='home-origin-links'>{provinces.map(province => <Button key={province} className='home-origin-link' href={pageHref('explore', `province=${encodeURIComponent(province)}`)} onClick={() => openPage('explore', `province=${encodeURIComponent(province)}`)}>
+        {process.env.TARO_ENV === 'h5' && <Landscape landscape={getProvinceLandscape(province)!} />}
+        <Text className='serif'>{province}</Text><Icon name='arrow' />
+      </Button>)}</View>
+      {process.env.TARO_ENV === 'h5' && <span className='home-origin-credit'>背景景观由AI生成</span>}
     </Section>
   </Main></Shell>
 }

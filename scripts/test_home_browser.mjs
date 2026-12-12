@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const output = resolve(root, 'dist/h5'), evidence = resolve(root, process.env.SHANHE_HOME_REVIEW || 'docs/reviews/home-release-2026-11-29/local')
+const output = resolve(root, 'dist/h5'), evidence = resolve(root, process.env.SHANHE_HOME_REVIEW || '.cache/museum-review/home')
 let origin
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms))
 const directory = await mkdtemp(resolve(tmpdir(), 'shanhe-home-chrome-'))
@@ -77,9 +77,20 @@ try {
   await mkdir(evidence, { recursive: true })
   const wallState = () => evaluate(`document.querySelector('.portrait-wall').dataset.state`)
   const transform = () => evaluate(`[...document.querySelectorAll('.portrait-wall-track')].map(e=>getComputedStyle(e).transform)`)
+  // The compositor may finish a pending frame after the DOM has switched to paused.
+  const pausedTransform = async () => {
+    await until(`[...document.querySelectorAll('.portrait-wall-track')].every(track => {
+      const animation = track.getAnimations()[0]
+      return animation?.playState === 'paused' && !animation.pending
+    })`)
+    return transform()
+  }
   const mouseAway = () => send('Input.dispatchMouseEvent', { type:'mouseMoved', x:5, y:5 })
   const key = async (value, code=value, number) => {
-    for(const type of ['keyDown','keyUp']) await send('Input.dispatchKeyEvent',{type,key:value,code,windowsVirtualKeyCode:number})
+    for (const type of ['keyDown', 'keyUp']) {
+      const text = value === 'Enter' && type === 'keyDown' ? '\r' : undefined
+      await send('Input.dispatchKeyEvent', {type, key:value, code, windowsVirtualKeyCode:number, text, unmodifiedText:text})
+    }
   }
   const screenshot = async name => writeFile(resolve(evidence,name),Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'))
   for(const width of [320,390,768,1440]) {
@@ -97,6 +108,11 @@ try {
     const speeds=await evaluate(`[...document.querySelectorAll('.portrait-wall-track')].map(t=>t.querySelector('[data-copy="false"]').getBoundingClientRect().height/parseFloat(getComputedStyle(t).animationDuration))`)
     assert.ok(speeds.every(v=>Math.abs(v-8)<.05),JSON.stringify({width,speeds}))
     notes.push({check:'各列按实际尺寸保持每秒8px，不随列数和屏幕宽度加速',width,speeds})
+    // Sample after Chrome has actually presented the first frame, even on a cold start.
+    await until(`!document.hidden && [...document.querySelectorAll('.portrait-wall-track')].every(track => {
+      const animation = track.getAnimations()[0]
+      return animation?.playState === 'running' && animation.currentTime > 0
+    })`)
     const before=await transform();await pause(450);const after=await transform()
     assert.notDeepEqual(before,after,'实际动画必须发生位移')
     const y=value=>Number(value.split(',')[5]?.replace(')','').trim())
@@ -116,7 +132,7 @@ try {
 
   await pointerClick('.portrait-wall-toggle')
   await until(`document.querySelector('.portrait-wall').dataset.state==='manual'`)
-  await pause(100);const paused=await transform();await pause(450);assert.deepEqual(await transform(),paused)
+  const paused=await pausedTransform();await pause(450);assert.deepEqual(await transform(),paused)
   assert.equal(await evaluate(`document.querySelector('.portrait-wall-toggle').getAttribute('aria-pressed')`),'true')
   const control=await evaluate(`(()=>{const r=document.querySelector('.portrait-wall-toggle').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,width:r.width,height:r.height}})()`)
   assert.ok(control.width>=44&&control.height>=44)
@@ -132,10 +148,11 @@ try {
   await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:hoverTarget.x,y:hoverTarget.y})
   await until(`document.querySelector('.portrait-wall').dataset.state==='hover'`)
   assert.equal(await evaluate(`document.querySelector('.home-selected-name').textContent`),hoverTarget.name)
+  assert.equal(await evaluate(`document.querySelector('.portrait-wall-scope strong').textContent`),hoverTarget.name)
   assert.ok(await evaluate(`document.querySelectorAll('.portrait-wall-person[data-pointed="true"]').length===2`))
   await screenshot('home-hover-1440.png')
   assert.equal(await evaluate(`document.querySelector('.home-flow-selected').getBoundingClientRect().top`),hoverTarget.top)
-  await pause(100);const hoverPaused=await transform();await pause(400);assert.deepEqual(await transform(),hoverPaused)
+  const hoverPaused=await pausedTransform();await pause(400);assert.deepEqual(await transform(),hoverPaused)
   for(const type of ['mousePressed','mouseReleased']) await send('Input.dispatchMouseEvent',{type,x:hoverTarget.x,y:hoverTarget.y,button:'left',clickCount:1})
   await ready(hoverTarget.path)
   assert.ok(await evaluate(`document.querySelector('.person-name').textContent.includes(${JSON.stringify(hoverTarget.name)})`))
@@ -143,7 +160,15 @@ try {
 
   await mouseAway();await navigate('/')
   await until(`document.querySelector('.portrait-wall').dataset.state==='moving'`)
+  // Keyboard order follows the two reading routes and both landscape controls.
   await evaluate(`document.querySelector('.home-flow-enter').focus()`)
+  for (const selector of ['.home-marshals', '.scroll-turn:first-of-type', '.scroll-turn:last-of-type']) {
+    await key('Tab','Tab',9)
+    assert.ok(await evaluate(`document.activeElement.matches(${JSON.stringify(selector)})`), selector)
+  }
+  await key('Enter','Enter',13)
+  await until(`document.querySelector('.museum-place').textContent.includes('黄山') && document.querySelector('.museum-panorama img').alt.includes('黄山')`)
+  notes.push({check:'键盘从名录、十位元帅专题进入翻画，按回车切换到黄山，图注与画面一致'})
   await key('Tab','Tab',9)
   assert.equal(await evaluate(`document.activeElement.className`),'portrait-wall-toggle')
   await key('Tab','Tab',9)
@@ -205,13 +230,11 @@ try {
   notes.push({check:'Chrome触点滑动后页面实际滚动且人物墙保持暂停；不代表真机触摸验证'})
   await send('Emulation.setTouchEmulationEnabled',{enabled:false})
 
-  for(const [selector,path] of [['.home-flow-enter','/generals/'],['.home-story-copy .text-link','/people/lizhen/'],['.home-reading .topic-link','/topics/marshals/']]) {
+  for(const [selector,path] of [['.home-flow-enter','/generals/'],['.home-marshals','/topics/marshals/'],['.home-story-copy .text-link','/people/lizhen/'],['.home-reading .topic-link','/topics/marshals/'],['.home-flow-atlas','/topics/atlas/']]) {
     await navigate('/');await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);await ready(path)
     notes.push({check:'首页入口实际导航可达',selector,path})
   }
   await navigate('/')
-  assert.equal(await evaluate(`document.querySelectorAll('a[href="/atlas/"]').length`),0)
-  notes.push({check:'首页不生成未发布时空导览入口'})
   const province=await evaluate(`document.querySelector('.home-origin-link').getAttribute('href')`)
   await evaluate(`document.querySelector('.home-origin-link').click()`)
   await ready('/generals/')
@@ -238,7 +261,7 @@ try {
   assert.equal(await evaluate(`document.querySelector('.portrait-wall-mode').getAttribute('aria-pressed')`),'false')
   notes.push({check:'主动静态浏览，真实滚轮可读到末位；点击继续恢复流动并重置墙内滚动',staticLast})
 
-  await evaluate(`document.querySelector('.home-flow-enter').focus()`)
+  await evaluate(`document.querySelector('.scroll-turn:last-of-type').focus()`)
   for(let step=0;step<3;step++)await key('Tab','Tab',9)
   await until(`document.querySelector('.portrait-wall').dataset.state==='keyboard'`)
   const focusedId=await evaluate(`(()=>{const a=document.querySelector('.portrait-wall-column:last-child [data-copy="false"] a:nth-child(3)');a.focus();return a.dataset.personId})()`)
@@ -283,13 +306,74 @@ try {
 
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false})
   await navigate('/')
-  await evaluate(`document.querySelector('.home-story').scrollIntoView()`);await screenshot('home-story-390.png')
-  await evaluate(`document.querySelector('.home-reading').scrollIntoView()`);await screenshot('home-reading-390.png')
+  const lowerHome = async width => {
+    await evaluate(`document.querySelector('.home-story').scrollIntoView()`)
+    await until(`document.querySelector('.home-story-photo').naturalWidth > 0`)
+    await screenshot(`home-story-${width}.png`)
+    await evaluate(`document.querySelector('.home-reading').scrollIntoView()`)
+    await until(`[...document.querySelectorAll('.home-origin-link img')].filter(i => i.naturalWidth > 0).length === 6`)
+    await evaluate(`Promise.all([...document.querySelectorAll('.home-origin-link img')].map(img => img.decode()))
+      .then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))))`)
+    await screenshot(`home-reading-${width}.png`)
+  }
+  await lowerHome(390)
   await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false})
   await navigate('/');await mouseAway()
   await screenshot('home-final-1440.png')
-  await evaluate(`document.querySelector('.home-story').scrollIntoView()`);await screenshot('home-story-1440.png')
-  await evaluate(`document.querySelector('.home-reading').scrollIntoView()`);await screenshot('home-reading-1440.png')
+  await lowerHome(1440)
+
+  // Use only the temporary Chrome profile for a complete catalogue → card visit.
+  await send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false})
+  await navigate('/')
+  await pointerClick('.museum-search')
+  await ready('/generals/')
+  await until("document.activeElement.matches('.search-input')")
+  await send('Input.insertText',{text:'朱德'})
+  await until("document.querySelector('.directory-grid .person-tile')?.pathname==='/people/zhude/'")
+  await pointerClick('.catalogue-layout .ui-button:last-child')
+  await until("!!document.querySelector('.directory-list')")
+  await pointerClick('.directory-list .person-tile')
+  await ready('/people/zhude/')
+  await pointerClick('.person-actions .remember-button')
+  await until("document.querySelector('.person-actions .remember-button').getAttribute('aria-pressed')==='true'")
+  await pointerClick('.person-main .back-link')
+  await ready('/generals/')
+  await until("document.querySelector('.search-input')?.value==='朱德' && !!document.querySelector('.directory-list')")
+  await pointerClick('.museum-saved')
+  await until(`document.querySelector('.catalogue-tabs .ui-button:last-child')?.getAttribute('aria-pressed')==='true'
+    && document.querySelectorAll('.directory-grid .person-tile').length===1
+    && document.querySelector('.directory-grid .person-tile').pathname==='/people/zhude/'
+    && document.querySelector('.search-input').value===''`)
+  notes.push({check:'页眉直达搜索、列表返回、当前浏览器铭记与页眉入口联动'})
+
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false})
+  await navigate('/people/zhude/')
+  await pointerClick('.profile-action-bar .primary-button')
+  await ready('/card/','/card/?id=zhude')
+  for (const style of ['landscape','portrait']) {
+    if (style === 'portrait') await pointerClick('.card-theme-options .ui-button:last-child')
+    await until(`document.querySelector('.theme-swatch.${style === 'landscape' ? 'scenic' : 'plain'}').parentElement.getAttribute('aria-pressed')==='true'
+      && document.querySelector('.live-card-preview')?.naturalWidth===1200`)
+    await pointerClick('.card-preview-open')
+    await until("!!document.querySelector('.generated-card-image')")
+    assert.ok(await evaluate(`(()=>{const img=document.querySelector('.live-card-preview')
+      return img.src===document.querySelector('.generated-card-image').src
+        && img.src===document.querySelector('.image-download-link').href && img.naturalHeight===1800})()`))
+    await key('Escape','Escape',27)
+    await until("!document.querySelector('.generated-card-image')")
+    notes.push({check:'预览、放大和下载链接使用同一张1200×1800图片',style})
+  }
+  await send('Emulation.setDeviceMetricsOverride',{width:320,height:680,deviceScaleFactor:1,mobile:false})
+  await navigate('/people/p0262/')
+  assert.ok(await evaluate("!document.querySelector('.profile-landscape')"))
+  await pointerClick('.profile-action-bar .primary-button')
+  await ready('/card/','/card/?id=p0262')
+  await until("document.querySelector('.live-card-preview')?.naturalWidth===1200")
+  assert.ok(await evaluate(`document.querySelector('.card-theme-options .ui-button:first-child').disabled
+    && !document.querySelector('.card-stage-scenery')
+    && document.querySelector('.live-card-preview').getBoundingClientRect().bottom
+      <= document.querySelector('.card-mobile-actions').getBoundingClientRect().top`))
+  notes.push({check:'地域待核实的档案与纪念卡不配景，320×680下预览完整可见'})
   await send('Emulation.setScriptExecutionDisabled',{value:true})
   await send('Page.navigate',{url:origin+'/'})
   await until(`!!document.querySelector('#prerender .portrait-wall[data-static="true"]')`)
@@ -298,7 +382,7 @@ try {
   await send('Emulation.setScriptExecutionDisabled',{value:false})
   notes.push({check:'实际关闭页面JavaScript后，预渲染提供30人静态可滚动选辑与原生档案链接，不出现无效播放控件',fallback})
   assert.deepEqual(exceptions,[],'无未捕获运行时异常')
-  const report={status:'passed',checkedAt:new Date().toISOString(),origin,browser:await send('Browser.getVersion'),method:'Isolated desktop headless Chrome via CDP: real DOM/layout/animation, pointer and keyboard input, application routing; narrow viewports, reduced motion and touch are emulations. No mobile hardware, WeChat, screen reader or reader study; target origin is recorded separately. This script does not commit or deploy.',notes,exceptions}
+  const report={status:'passed',checkedAt:new Date().toISOString(),origin,browser:await send('Browser.getVersion'),method:'Isolated desktop headless Chrome via CDP: real DOM/layout/animation, pointer and keyboard input, application routing; narrow viewports, reduced motion and touch are emulations. No mobile hardware, WeChat, screen reader, reader study or production deployment.',notes,exceptions}
   await writeFile(resolve(evidence,'browser.json'),JSON.stringify(report,null,2)+'\n')
   console.log(`首页Chrome自动验收通过：${notes.length}项观察，截图及browser.json已保存。未执行手机或微信真机验证。`)
 } finally {

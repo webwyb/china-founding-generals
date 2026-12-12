@@ -1,0 +1,117 @@
+{
+  "id": "jinggangshan",
+  "title": "井冈山会师：从事件看山河",
+  "year": 1928,
+  "dateLabel": "1928年4月",
+  "summary": "从十位元帅专题中的朱德与陈毅出发，定位宁冈砻市的会师地区，再观察井冈山周边地形。",
+  "scopeNote": "此图以当代地名与高程资料帮助理解区域位置，不复原1928年的道路、建筑或行军路线。砻市是会师地区定位，茨坪是周边区域观察点；两点不组成事件先后顺序。",
+  "updatedAt": "2026-11-28",
+  "sourceUrls": [
+    "https://cpc.people.com.cn/GB/33837/2534147.html",
+    "https://dangshi.people.com.cn/n1/2017/0406/c85037-29192029.html"
+  ],
+  "pendingFields": [
+    "exactDay"
+  ],
+  "pendingNote": "同一事件资料对具体会师日存在不同记述，本导览只标1928年4月，不据此生成具体日节点。",
+  "places": [
+    {
+      "id": "longshi",
+      "name": "砻市（今龙市镇）",
+      "kind": "会师所在地区",
+      "longitude": 113.9501234,
+      "latitude": 26.7062054,
+      "text": "1928年4月，朱德、陈毅率领的部队在宁冈砻市与毛泽东领导的部队会师。本图标示今龙市镇的区域代表点，帮助定位会师所在地区，不代表龙江书院或具体会师位置。",
+      "sourceUrls": [
+        "https://cpc.people.com.cn/GB/33837/2534147.html"
+      ],
+      "coordinateNote": "采用OpenStreetMap当前行政区域的地名代表点，仅供区域定位；不是历史旧址测量点，也不表示建筑、驻地或行军位置。",
+      "coordinateSourceUrls": [
+        "https://www.openstreetmap.org/relation/5715140"
+      ],
+      "coordinateEvidence": {
+        "path": "data/spatial/evidence/osm-place-1.json",
+        "sha256": "89c59026e2f6a33918a2215a584f04f7868db78dda1bdc5770c3de158cbb5383",
+        "osmType": "relation",
+        "osmId": 5715140,
+        "retrievedAt": "2026-11-28",
+        "queryUrl": "https://nominatim.openstreetmap.org/search?q=%E9%BE%99%E5%B8%82%E9%95%87+%E4%BA%95%E5%86%88%E5%B1%B1%E5%B8%82+%E6%B1%9F%E8%A5%BF&format=jsonv2&limit=3",
+        "selectionNote": "选用返回的行政区域boundary / administrative对象；未选道路、纪念设施或相似名称。"
+      },
+      "personIds": [
+        "zhude",
+        "p0006"
+      ]
+    },
+    {
+      "id": "ciping",
+      "name": "茨坪",
+      "kind": "周边区域观察",
+      "longitude": 114.1628158,
+      "latitude": 26.5701696,
+      "text": "茨坪保留井冈山斗争相关旧址。本导览将它作为周边区域观察点，与砻市对照理解地理位置；它不是本次会师的另一地点，两点之间也不表示行军路线。",
+      "sourceUrls": [
+        "https://fzg.changzhou.gov.cn/content/suitable/show?catid=32162&id=25254"
+      ],
+      "coordinateNote": "采用OpenStreetMap当前行政区域的地名代表点，仅供区域定位；不是历史旧址测量点，也不表示建筑、驻地或行军位置。",
+      "coordinateSourceUrls": [
+        "https://www.openstreetmap.org/relation/5715181"
+      ],
+      "coordinateEvidence": {
+        "path": "data/spatial/evidence/osm-place-2.json",
+        "sha256": "36b1d5715699d8ea1527ea1c5f1dac1a62d609d605cfcd84e3a7cb5de8380521",
+        "osmType": "relation",
+        "osmId": 5715181,
+        "retrievedAt": "2026-11-28",
+        "queryUrl": "https://nominatim.openstreetmap.org/search?q=%E8%8C%A8%E5%9D%AA+%E4%BA%95%E5%86%88%E5%B1%B1%E5%B8%82+%E6%B1%9F%E8%A5%BF&format=jsonv2&limit=3",
+        "selectionNote": "选用返回的行政区域boundary / administrative对象；未选道路、纪念设施或相似名称。"
+      },
+      "personIds": []
+    }
+  ],
+  "coordinateAttribution": "© OpenStreetMap contributors · ODbL 1.0",
+  "coordinateLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "coordinateAttributionUrl": "https://www.openstreetmap.org/copyright",
+  "coordinateEvidenceNote": "坐标来源为开放地图当代行政区代表点。地域关系依据独立历史来源；坐标源不作为人物参加事件的证据。",
+  "terrain": {
+    "path": "/static/spatial/jinggangshan-terrain.json",
+    "sha256": "ff00efb3bcf47767ba196a11c3652d3023e5021590627c3b75d84d9ccacfbdb0",
+    "width": 129,
+    "height": 129,
+    "bounds": {
+      "west": 113.91,
+      "south": 26.5,
+      "east": 114.22,
+      "north": 26.78
+    },
+    "attribution": "Mapzen / Tilezen Terrain Tiles；USGS全球高程资料",
+    "attributionUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "sourceUrls": [
+      "https://registry.opendata.aws/terrain-tiles/",
+      "https://github.com/tilezen/joerd/blob/master/docs/formats.md"
+    ],
+    "retrievedAt": "2026-11-28",
+    "limitation": "当代高程降采样示意，不是1928年历史地貌复原；不含历史道路、建筑或部队轨迹。",
+    "derivedAt": "2026-11-29"
+  },
+  "sources": [
+    {
+      "url": "https://cpc.people.com.cn/GB/33837/2534147.html",
+      "title": "中国共产党新闻网：井冈山会师",
+      "usedFor": "会师月份、砻市地区、朱德与陈毅率部会师。",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "url": "https://dangshi.people.com.cn/n1/2017/0406/c85037-29192029.html",
+      "title": "人民网党史频道：朱毛会师井冈山",
+      "usedFor": "同月会师叙事与具体日期异文；本导览不采用具体日。",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "url": "https://fzg.changzhou.gov.cn/content/suitable/show?catid=32162&id=25254",
+      "title": "中共常州市委党史工作委员会：井冈难忘",
+      "usedFor": "茨坪与井冈山斗争相关旧址的背景；不用于证明该点是会师地点。",
+      "checkedAt": "2026-11-28"
+    }
+  ]
+}

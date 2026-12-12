@@ -24,7 +24,10 @@ export function FeaturedTopic() {
     </View>
     <View className='topic-feature-portraits'>{topic.entries.slice(0, 3).map(entry => {
       const person = people.find(item => item.id === entry.archiveId)
-      return person && <View key={entry.id} className='topic-feature-figure'><Portrait className='topic-feature-photo' src={person.portrait} name={person.name} eager /></View>
+      return person && <View key={entry.id} className='topic-feature-figure'>
+        <Portrait className='topic-feature-photo' src={person.portrait} name={person.name} eager />
+        {process.env.TARO_ENV === 'h5' && <Text className='topic-feature-name serif'>{person.name}</Text>}
+      </View>
     })}</View>
   </Button>
 }

@@ -1,5 +1,6 @@
 import { Heading, Heading2, Paragraph, Main, Section, Link } from '../../components/Html'
 import Shell from '../../components/Shell'
+import ScrollLandscape from '../../components/ScrollLandscape'
 import AnalyticsNotice from '../../components/AnalyticsNotice'
 import { usePageMetadata } from '../../seo/usePageMetadata'
 import { people, catalogueStats } from '../../data/people'
@@ -7,8 +8,11 @@ import ComplianceSections from '../../components/ComplianceSections'
 
 export default function AboutPage() {
   usePageMetadata('about')
-  return <Shell><Main className='container explore-main archive-main'>
-    <Paragraph className='eyebrow'>关于这份纪念</Paragraph><Heading className='page-title serif'>让记忆，有来处。</Heading>
+  return <Shell active='about'><Main className='container explore-main archive-main'>
+    <Section className='archive-front'>
+      <ScrollLandscape province='陕西' />
+      <Paragraph className='eyebrow'>关于这份纪念</Paragraph><Heading className='page-title serif'>让记忆，有来处。</Heading>
+    </Section>
     <Section className='biography-section'><Heading2 className='biography-heading serif'>纪念馆与名录口径</Heading2>
       <Paragraph className='person-story serif'>名在山河是一份面向公众的数字纪念作品，从历史肖像、姓名与具体经历走近开国将帅的人生。现收录{people.length}份独立档案，包括10位元帅、10位大将、57位上将、177位中将和1360位少将。</Paragraph>
       <Link className='text-link' href='https://cpc.people.com.cn/n1/2023/0424/c443712-32671924.html'>查阅《学习时报》统计口径</Link>

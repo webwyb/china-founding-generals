@@ -1,0 +1,447 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-12T16:19:30.987Z",
+  "sourceHashes": {
+    "src/pages/atlas/index.tsx": "7b851365149bad94abe5468665ab63cb3c9cb77cf1c027de4cfad710fbcb8edc",
+    "src/components/SameYearReading.tsx": "cedcf9bcf86c46a4333728cc1efefc3b6c62f71b06cc44aa79705ff4145421b5",
+    "src/components/EventJourney.tsx": "eb75ae9152151ca0517a380593bfc469dfeafa54c6f736bc6c57ca9cb91bf662",
+    "src/components/TerrainProfile.tsx": "26d27a2a46414dbe7172c127d04c469303bd9e245485cf6160aa7c2e1ef8db79",
+    "src/components/TerrainWebGL.tsx": "84abd625a4a0ed0f5062178df313692c4a9fb7f4d94a985d0659d7ba5b243372",
+    "src/services/webglTerrain.ts": "12a8d581621baa12d92abd8abcac79bd507e436a9134c57e0ff44ae35080a048",
+    "src/services/terrainGeometry.ts": "54483e06e76460cead685e54c847473ac07e765dad558c046f1590000ab50df0",
+    "src/pages/atlas/atlas.scss": "2cae45a475bd9e1fb5ad9071af72eff63fa6c228f78009d7514ce869ce93a747",
+    "src/app.scss": "49b21d66a31d795e80739de50a8671d5796ce6ee9095eb291d21c599557001a7",
+    "data/spatial/jinggangshan.json": "8f542dea274121e335aa766dc8fc8b19b5a30829cdd960d0582e848c6cb48d8c",
+    "public/spatial/jinggangshan-terrain.json": "ff00efb3bcf47767ba196a11c3652d3023e5021590627c3b75d84d9ccacfbdb0",
+    "package-lock.json": "49b66ab756e1031898307942734bb72a072d174cd56f2ecea59bcf669507a531"
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.109",
+    "revision": "@6794c5eca2c577a2a8105e641fd90a474e3259ff",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "chromeArgs": [
+    "--headless=new",
+    "--enable-unsafe-swiftshader",
+    "--remote-debugging-port=0",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "about:blank"
+  ],
+  "gpu": {
+    "webgl2": true,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)"
+  },
+  "method": "Isolated headless desktop Chrome; actual WebGL pixels via browser screenshots, PerspectiveCamera state, real mouse/keyboard input, Network requests, context creation/loss and HTTP-failure injection. SwiftShader may provide software rendering. Not a visible-browser, physical GPU performance, touch/mobile/WeChat device, historical-certification or reader-study test.",
+  "notes": [
+    {
+      "check": "Real WebGL, correct source-grid elevation labels, shared place and geographic-transect boundary at actual CSS viewport",
+      "width": 320,
+      "dimensions": {
+        "width": 320,
+        "body": 320,
+        "page": 320,
+        "blocks": [
+          {
+            "name": "atlas-main",
+            "client": 320,
+            "scroll": 320
+          },
+          {
+            "name": "event-journey",
+            "client": 280,
+            "scroll": 280
+          },
+          {
+            "name": "terrain-explorer",
+            "client": 280,
+            "scroll": 280
+          },
+          {
+            "name": "terrain-profile",
+            "client": 280,
+            "scroll": 280
+          },
+          {
+            "name": "journey-reading",
+            "client": 280,
+            "scroll": 280
+          }
+        ]
+      }
+    },
+    {
+      "check": "Real WebGL, correct source-grid elevation labels, shared place and geographic-transect boundary at actual CSS viewport",
+      "width": 390,
+      "dimensions": {
+        "width": 390,
+        "body": 390,
+        "page": 390,
+        "blocks": [
+          {
+            "name": "atlas-main",
+            "client": 390,
+            "scroll": 390
+          },
+          {
+            "name": "event-journey",
+            "client": 350,
+            "scroll": 350
+          },
+          {
+            "name": "terrain-explorer",
+            "client": 350,
+            "scroll": 350
+          },
+          {
+            "name": "terrain-profile",
+            "client": 350,
+            "scroll": 350
+          },
+          {
+            "name": "journey-reading",
+            "client": 350,
+            "scroll": 350
+          }
+        ]
+      }
+    },
+    {
+      "check": "Mobile profile action exposes the real 3D scene and profile input in the same viewport with a clearly sized independent cursor",
+      "pair": {
+        "width": 390,
+        "height": 844,
+        "canvas": {
+          "top": 107.765625,
+          "bottom": 367.765625,
+          "height": 260
+        },
+        "slider": {
+          "top": 651.640625,
+          "bottom": 695.640625,
+          "height": 44
+        },
+        "profile": {
+          "top": 449.359375,
+          "bottom": 726.03125,
+          "height": 276.671875
+        },
+        "optionsOpen": false
+      },
+      "marker": {
+        "hidden": false,
+        "width": 10,
+        "height": 10,
+        "transform": "translate(174.7px, 139.4px) translate(-50%, -50%)",
+        "profileT": "0.5"
+      }
+    },
+    {
+      "check": "Real WebGL, correct source-grid elevation labels, shared place and geographic-transect boundary at actual CSS viewport",
+      "width": 768,
+      "dimensions": {
+        "width": 768,
+        "body": 768,
+        "page": 768,
+        "blocks": [
+          {
+            "name": "atlas-main",
+            "client": 768,
+            "scroll": 768
+          },
+          {
+            "name": "event-journey",
+            "client": 704,
+            "scroll": 704
+          },
+          {
+            "name": "terrain-explorer",
+            "client": 704,
+            "scroll": 704
+          },
+          {
+            "name": "terrain-profile",
+            "client": 704,
+            "scroll": 704
+          },
+          {
+            "name": "journey-reading",
+            "client": 704,
+            "scroll": 704
+          }
+        ]
+      }
+    },
+    {
+      "check": "All same-year historical portraits load with complete contain framing and correctly attributed names"
+    },
+    {
+      "check": "Real WebGL, correct source-grid elevation labels, shared place and geographic-transect boundary at actual CSS viewport",
+      "width": 1440,
+      "dimensions": {
+        "width": 1440,
+        "body": 1440,
+        "page": 1440,
+        "blocks": [
+          {
+            "name": "atlas-main",
+            "client": 1440,
+            "scroll": 1440
+          },
+          {
+            "name": "event-journey",
+            "client": 1160,
+            "scroll": 1160
+          },
+          {
+            "name": "terrain-explorer",
+            "client": 702,
+            "scroll": 702
+          },
+          {
+            "name": "terrain-profile",
+            "client": 702,
+            "scroll": 702
+          },
+          {
+            "name": "journey-reading",
+            "client": 426,
+            "scroll": 426
+          }
+        ]
+      }
+    },
+    {
+      "check": "Native year-stepper Enter, source disclosure Enter, tab ArrowRight and the return-to-1928 action preserve sourced-year bounds and intentional focus"
+    },
+    {
+      "check": "The same-year facts/sources, independent static pages, lightweight topic link and a real 1948 archive/browser return remain intact"
+    },
+    {
+      "check": "WebGL implementation is reported and idle rendering is demand-driven",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)"
+      },
+      "before": "2",
+      "after": "2"
+    },
+    {
+      "check": "Real mouse drag and wheel change WebGL pixels and PerspectiveCamera position; the visible north direction changes with camera rotation",
+      "northBefore": "0.94796",
+      "northAfter": "-0.31948"
+    },
+    {
+      "check": "Region, selected-place and along-transect viewpoints change actual camera imagery"
+    },
+    {
+      "check": "Native camera button Enter and zoom buttons provide the same three-dimensional navigation without dragging"
+    },
+    {
+      "check": "Real range ArrowRight moves the profile selection and three-dimensional sampling cursor; metre readout matches the frozen DEM",
+      "profileT": 0.51,
+      "expectedHeight": 1033,
+      "current": {
+        "text": "距砻市 13.3公里网格估计高程 约1033米",
+        "distanceKm": "13.25460258389472",
+        "elevation": "1033.4430738001345"
+      }
+    },
+    {
+      "check": "Actual chart pointer-down and captured drag update the profile and real 3D cursor; pointer-up ends selection tracking",
+      "from": {
+        "text": "距砻市 6.5公里网格估计高程 约321米",
+        "distanceKm": "6.4966883402691264",
+        "elevation": "320.74020307051126"
+      },
+      "to": {
+        "text": "距砻市 18.2公里网格估计高程 约826米",
+        "distanceKm": "18.193953044113137",
+        "elevation": "826.1974032538789"
+      },
+      "profileT": "0.7000000398058747",
+      "marker": {
+        "hidden": false,
+        "width": 10,
+        "height": 10,
+        "transform": "translate(452.8px, 231px) translate(-50%, -50%)",
+        "profileT": "0.7000000398058747"
+      }
+    },
+    {
+      "check": "A single actual desktop image retains the complete 3D cut section, geographic profile, selected high point, true units and source caption",
+      "viewport": {
+        "width": 1440,
+        "height": 1200
+      },
+      "clip": {
+        "x": 140,
+        "y": 75.078125,
+        "width": 702.328125,
+        "height": 1050.25,
+        "scale": 1
+      },
+      "profileT": 0.78
+    },
+    {
+      "check": "The sampled-high-point action uses real Enter to locate the DEM maximum on the transect and expose the corresponding three-dimensional cut section",
+      "peak": {
+        "t": 0.78,
+        "elevation": 1309
+      }
+    },
+    {
+      "check": "Explicit 1x/2x display magnification changes WebGL pixels while real metre elevations and kilometre profile distances stay unchanged",
+      "profile": {
+        "text": "距砻市 20.3公里网格估计高程 约1309米",
+        "distanceKm": "20.27390029175743",
+        "elevation": "1308.9975346026383"
+      }
+    },
+    {
+      "check": "Selecting a place in the two-dimensional map and returning to terrain preserves the common place and geographic-profile state"
+    },
+    {
+      "check": "A real archive visit and browser-history return preserve the three-dimensional event, selected place, profile selection and display magnification",
+      "before": {
+        "engine": "three.js r187",
+        "renderCount": "2",
+        "activePlace": "longshi",
+        "exaggeration": "1",
+        "profileT": "0.78",
+        "preset": "profile",
+        "sectionCut": "true",
+        "cameraPosition": "-10.8175,27.1895,26.7487",
+        "cameraTarget": "0.0000,0.8495,-1.9481",
+        "rendered": "webgl"
+      },
+      "after": {
+        "engine": "three.js r187",
+        "renderCount": "2",
+        "activePlace": "longshi",
+        "exaggeration": "1",
+        "profileT": "0.78",
+        "preset": "profile",
+        "sectionCut": "true",
+        "cameraPosition": "-10.8175,27.1895,26.7487",
+        "cameraTarget": "0.0000,0.8495,-1.9481",
+        "rendered": "webgl"
+      }
+    },
+    {
+      "check": "Hidden rendering stops, cached data and selected-place state survive panel changes; repeated view switches do not accumulate renderer canvases"
+    },
+    {
+      "check": "The actual topic has a lightweight atlas link, global return works, and both legacy exploration hashes migrate to the independent panels"
+    },
+    {
+      "check": "Actual WebGL initialization failure preserves the profile, native place choices and historical reading, with a readable fallback state"
+    },
+    {
+      "check": "The standard WEBGL_lose_context extension causes real context loss and a usable two-dimensional/profile/text fallback; the visible retry creates a working fresh WebGL context"
+    },
+    {
+      "check": "Actual HTTP503 preserves historical reading, and restoring the local terrain service permits retry"
+    }
+  ],
+  "screenshots": [
+    "webgl-390.png",
+    "profile-390.png",
+    "profile-pair-390.png",
+    "webgl-1440.png",
+    "profile-1440.png",
+    "profile-keyboard-cursor.png",
+    "section-cut-peak-1440.png",
+    "terrain-profile-pair-1440.png",
+    "section-cut-2x-1440.png",
+    "webgl-unavailable-fallback.png"
+  ],
+  "terrainRequests": [
+    {
+      "path": "/static/spatial/jinggangshan-terrain.json",
+      "simulatedFailure": false
+    },
+    {
+      "path": "/static/spatial/jinggangshan-terrain.json",
+      "simulatedFailure": false
+    },
+    {
+      "path": "/static/spatial/jinggangshan-terrain.json",
+      "simulatedFailure": false
+    },
+    {
+      "path": "/static/spatial/jinggangshan-terrain.json",
+      "simulatedFailure": false
+    },
+    {
+      "path": "/static/spatial/jinggangshan-terrain.json",
+      "simulatedFailure": false
+    },
+    {
+      "path": "/static/spatial/jinggangshan-terrain.json",
+      "simulatedFailure": false
+    },
+    {
+      "path": "/static/spatial/jinggangshan-terrain.json",
+      "simulatedFailure": false
+    },
+    {
+      "path": "/static/spatial/jinggangshan-terrain.json",
+      "simulatedFailure": true
+    },
+    {
+      "path": "/static/spatial/jinggangshan-terrain.json",
+      "simulatedFailure": false
+    }
+  ],
+  "threeEngineRequests": [
+    {
+      "url": "http://127.0.0.1:54325/js/terrain-3d.d101092a.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:54325/js/terrain-3d.d101092a.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:54325/js/terrain-3d.d101092a.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:54325/js/terrain-3d.d101092a.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:54325/js/terrain-3d.d101092a.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:54325/js/terrain-3d.d101092a.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:54325/js/terrain-3d.d101092a.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:54325/js/terrain-3d.d101092a.js",
+      "type": "Script"
+    }
+  ],
+  "exceptions": [],
+  "consoleMessages": [
+    {
+      "type": "error",
+      "message": "THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."
+    },
+    {
+      "type": "error",
+      "message": "THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."
+    }
+  ],
+  "serverErrors": []
+}

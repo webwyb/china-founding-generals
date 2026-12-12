@@ -3,10 +3,10 @@ import { writeFile, readFile, readdir } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import { resolve } from 'node:path'
 import { root, loadSeoRenderer } from './seo_bundle.mjs'
-const { people, topics, pageMetadata, legacyDestination } = await loadSeoRenderer()
+const { people, topics, pageMetadata, legacyAtlasDestination, legacyDestination } = await loadSeoRenderer()
 const assert = (await import('node:assert/strict')).default
 const brand = JSON.parse(await readFile(resolve(root, 'config/brand.json'), 'utf8'))
-for (const path of ['index.html', 'generals/index.html', 'about/index.html', 'people/index.html', 'card/index.html',
+for (const path of ['index.html', 'generals/index.html', 'about/index.html', 'people/index.html', 'card/index.html', 'topics/atlas/index.html',
   'topics/index.html', ...topics.map(topic => `topics/${topic.id}/index.html`), ...people.map(person => `people/${person.id}/index.html`)]) {
   const html = await readFile(resolve(root, 'dist/h5', path), 'utf8')
   assert.ok(html.includes(brand.name) && html.includes(brand.tagline), `${path}: unified brand and tagline`)
@@ -22,6 +22,11 @@ assert.equal(legacyDestination('#/pages/person/index?id=suyu'),'/people/suyu/')
 assert.equal(legacyDestination('#/pages/card/index?id=xuxiangqian'),'/card/?id=xuxiangqian')
 assert.equal(legacyDestination('#/pages/explore/index?province=%E5%B1%B1%E4%B8%9C'),'/generals/?province=%E5%B1%B1%E4%B8%9C')
 for(const hash of ['#profile-sources','#https://outside.example','#/pages/other/index'])assert.equal(legacyDestination(hash),undefined)
+assert.equal(legacyAtlasDestination('/topics/marshals/', '#shared-year'), '/topics/atlas/#shared-year')
+assert.equal(legacyAtlasDestination('/topics/marshals/', '#event-journey'), '/topics/atlas/?view=event#event-journey')
+assert.equal(legacyAtlasDestination('/topics/shanghai/', '#shared-year'), undefined)
+assert.equal(legacyAtlasDestination('/topics/marshals/', '#topic-entry-zhude'), undefined)
+assert.equal(pageMetadata('atlas').canonical, new URL('/topics/atlas/', JSON.parse(await readFile(resolve(root, 'config/site.json'), 'utf8')).origin).href)
 assert.ok(pageMetadata('person').robots.includes('noindex'))
 assert.equal(pageMetadata('person').canonical,undefined)
 assert.ok(pageMetadata('card',people[0]).robots.includes('noindex'))
@@ -35,5 +40,14 @@ for(const name of (await readdir(resolve(root,'dist/h5/js'))).filter(name=>name.
   bundles.push({name,bytes:bytes.length,gzipBytes:gzipSync(bytes).length})
 }
 assert.ok(bundles.find(file=>file.name.startsWith('common.'))?.bytes<1200000,'公共脚本超出1.2MB预算，检查是否重新打入完整生平。')
-assert.ok(bundles.reduce((sum,file)=>sum+file.bytes,0)<2000000,'应用脚本超出2MB预算，检查数据和代码分包。')
-await writeFile(resolve(root,'data/testing/client-bundle.json'),JSON.stringify({status:'passed',bundles,totalBytes:bundles.reduce((sum,file)=>sum+file.bytes,0),totalGzipBytes:bundles.reduce((sum,file)=>sum+file.gzipBytes,0),method:'Production JavaScript bytes and gzip sizes, excluding separately loaded profile/search JSON; size budgets only, not browser timing.'},null,2)+'\n')
+const optionalTerrain = bundles.filter(file => /^terrain-3d\./.test(file.name))
+const application = bundles.filter(file => !optionalTerrain.includes(file))
+assert.ok(application.reduce((sum,file)=>sum+file.bytes,0)<2000000,'非三维运行库的应用脚本超出原2MB预算，检查数据和代码分包。')
+assert.equal(optionalTerrain.length,1,'Three.js应有独立的按需分包，不能混入首屏vendors。')
+assert.ok(optionalTerrain.reduce((sum,file)=>sum+file.bytes,0)<900000,'可选三维库超出900KB预算。')
+assert.ok(optionalTerrain.reduce((sum,file)=>sum+file.gzipBytes,0)<240000,'可选三维库gzip超出240KB预算。')
+for (const path of ['index.html','topics/atlas/index.html']) {
+  const html = await readFile(resolve(root,'dist/h5',path),'utf8')
+  assert.ok(!/<(?:script|link)[^>]+(?:src|href)=["'][^"']*terrain-3d\./.test(html),`${path}:可选三维库不能出现在初始script或preload中。`)
+}
+await writeFile(resolve(root,'data/testing/client-bundle.json'),JSON.stringify({status:'passed',bundles,totalBytes:bundles.reduce((sum,file)=>sum+file.bytes,0),totalGzipBytes:bundles.reduce((sum,file)=>sum+file.gzipBytes,0),applicationBytes:application.reduce((sum,file)=>sum+file.bytes,0),optionalTerrain,method:'All production JavaScript is accounted for. Existing application budget remains 2MB; the separately loaded optional 3D runtime has its own 900KB/240KB-gzip cap and is absent from initial HTML preloads. Sizes are not browser timings.'},null,2)+'\n')

@@ -1,0 +1,53 @@
+{
+  "id": "jinggangshan-terrain-source",
+  "dataset": "Mapzen / Tilezen Terrain Tiles, Terrarium",
+  "retrievedAt": "2026-11-28",
+  "zoom": 10,
+  "width": 129,
+  "height": 129,
+  "bounds": {
+    "west": 113.91,
+    "south": 26.5,
+    "east": 114.22,
+    "north": 26.78
+  },
+  "attribution": "Mapzen / Tilezen Terrain Tiles; global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",
+  "attributionUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "documentationUrls": [
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://github.com/tilezen/joerd/blob/master/docs/formats.md",
+    "https://github.com/tilezen/joerd/blob/master/docs/data-sources.md"
+  ],
+  "licenseNote": "The upstream attribution document describes the individual source datasets. The China land area at zoom 10 is documented as SRTM coverage; these responses did not include X-Imagery-Sources, so individual contributing source files are not asserted. No blanket licensing conclusion applies to other site assets.",
+  "measurementDateNote": "retrievedAt is the acquisition date for these frozen files, not the DEM measurement date. Original PNG Last-Modified headers are in tiles[].headers.",
+  "tiles": [
+    {
+      "z": 10,
+      "x": 836,
+      "y": 432,
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/836/432.png",
+      "path": "data/spatial/evidence/terrarium-z10-x836-y432.png",
+      "sha256": "00d5b68ba7a6acff2fe8d404e03272ee18406d2d976984e93f51dc2195884ec8",
+      "headers": {
+        "last-modified": "Mon, 20 Nov 2017 01:12:01 GMT",
+        "etag": "\"f536430b80b97e6dee7f2687cddb6278\"",
+        "content-type": "image/png"
+      }
+    },
+    {
+      "z": 10,
+      "x": 836,
+      "y": 433,
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/836/433.png",
+      "path": "data/spatial/evidence/terrarium-z10-x836-y433.png",
+      "sha256": "7efab5e4e656dc12e7e132586a0788e4da9905bdcd16fc81cbae465c408d1536",
+      "headers": {
+        "last-modified": "Mon, 20 Nov 2017 01:13:03 GMT",
+        "etag": "\"459e3d50854fbbf621a63ad7d17b7e73\"",
+        "content-type": "image/png"
+      }
+    }
+  ],
+  "derivedAt": "2026-11-29",
+  "derivationNote": "Resampled offline from the same two frozen Terrarium PNGs. A denser 129x129 display grid does not add source measurements or improve measurement accuracy."
+}

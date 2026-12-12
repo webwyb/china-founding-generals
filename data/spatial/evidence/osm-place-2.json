@@ -1,0 +1,23 @@
+[
+  {
+    "place_id": 224092890,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "relation",
+    "osm_id": 5715181,
+    "lat": "26.5701696",
+    "lon": "114.1628158",
+    "category": "boundary",
+    "type": "administrative",
+    "place_rank": 16,
+    "importance": 0.24930035976498935,
+    "addresstype": "town",
+    "name": "茨坪镇",
+    "display_name": "茨坪镇, 井冈山市, 吉安市, 江西省, 中国",
+    "boundingbox": [
+      "26.5603039",
+      "26.5900942",
+      "114.1414181",
+      "114.1730583"
+    ]
+  }
+]

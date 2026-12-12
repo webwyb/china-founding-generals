@@ -18,9 +18,15 @@ const marshals = topics.find(topic => topic.id === 'marshals')
 const shanghai = topics.find(topic => topic.id === 'shanghai')
 assert.equal(shanghai.entries.length, 10)
 const registry = await json('data/topics/sources.json')
-const registered = new Set((await json('data/topics/sources.json')).sources.map(source => source.url))
+const registered = new Set(registry.sources.map(source => source.url))
+assert.equal(registered.size, registry.sources.length, '合并后的来源登记不重复同一网址')
+for (const source of registry.sources) {
+  assert.equal(new URL(source.url).protocol, 'https:')
+  assert.ok(source.title && source.method && /^\d{4}-\d{2}-\d{2}$/.test(source.checkedAt), '保留各来源的标题、核对日期和范围')
+}
 assert.deepEqual(marshals.entries.map(entry => entry.archiveId).sort(), people.filter(person => person.rank === '元帅').map(person => person.id).sort(), '十位元帅必须完整且无其他军衔混入')
 for (const topic of topics) {
+  assert.notEqual(topic.id, 'atlas', '时空导览已使用 /topics/atlas/，请为人物专题选择其他路径')
   assert.equal(new Set(topic.entries.map(entry => entry.id)).size, topic.entries.length)
   assert.ok(topic.entries.length > 0 && /^[a-z0-9-]+$/.test(topic.id))
   for (const entry of topic.entries) {

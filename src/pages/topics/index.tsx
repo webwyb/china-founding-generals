@@ -1,18 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
 import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro'
 import { Text, View } from '@tarojs/components'
-import { Main, Box, Inline, Heading, Heading2, Heading3, Paragraph, Nav, Link, Disclosure, Summary } from '../../components/Html'
+import { Main, Box, Heading, Heading2, Heading3, Paragraph, Nav, Link, Disclosure, Summary } from '../../components/Html'
 import Shell, { openPage, openSource } from '../../components/Shell'
 import Button from '../../components/Button'
 import Icon from '../../components/Icon'
 import { FeaturedTopic, TopicLinks } from '../../components/TopicLinks'
 import Portrait from '../../components/Portrait'
+import ScrollLandscape from '../../components/ScrollLandscape'
 import { people } from '../../data/people'
 import { featuredTopic, getTopic, relatedTopics, sourceTitle, topics, topicPath, type Topic } from '../../data/topics'
 import { getTopicReading, resetTopicReading, setTopicRead } from '../../services/topicReading'
 import { pageHref, PUBLIC_SITE_URL } from '../../services/personLinks'
 import { siteCompliance } from '../../services/compliance'
 import { usePageMetadata } from '../../seo/usePageMetadata'
+
+// The open book echoes the site's mark on the cover and the reading page.
+function Bookplate() {
+  if (process.env.TARO_ENV !== 'h5') return null
+  return <svg className='topic-bookplate' aria-hidden='true' focusable='false' viewBox='0 0 640 280' fill='none' stroke='currentColor'>
+    {Array.from({ length: 12 }, (_, line) => (
+      <path key={line} d={`M-12 ${188 + line * 10} C105 ${84 + line * 15},203 ${122 + line * 10},320 ${207 + line * 5} C437 ${122 + line * 10},535 ${84 + line * 15},652 ${188 + line * 10}`} />
+    ))}
+  </svg>
+}
 
 function useTopicId() {
   const { params } = useRouter()
@@ -44,6 +55,7 @@ function TopicView({ id, topic }: { id?: string; topic?: Topic }) {
   const root = useRef<HTMLElement>(null)
   const activeEntry = topic?.entries.find(entry => entry.id === activeId)
   const nextUnread = topic?.entries.find(entry => !reading.includes(entry.id))
+  const entries = topic?.entries.map(entry => ({ entry, archive: people.find(person => person.id === entry.archiveId) })) ?? []
 
   function jumpTo(targetId: string) {
     if (process.env.TARO_ENV !== 'h5') { void Taro.pageScrollTo({ selector: `#${targetId}`, duration: 0 }); return }
@@ -101,6 +113,19 @@ function TopicView({ id, topic }: { id?: string; topic?: Topic }) {
     }
   }, [topic])
 
+  // Follow the chapter in a short desktop sidebar without scrolling the article
+  // or disturbing someone who is navigating the directory with the keyboard.
+  useEffect(() => {
+    if (!activeId || process.env.TARO_ENV !== 'h5' || window.matchMedia('(max-width: 760px)').matches) return
+    const directory = root.current?.querySelector<HTMLElement>('.topic-directory')
+    const link = directory?.querySelector<HTMLElement>('[aria-current="location"]')
+    if (!directory || !link || directory.contains(document.activeElement)) return
+    const bounds = directory.getBoundingClientRect()
+    const active = link.getBoundingClientRect()
+    if (active.top < bounds.top) directory.scrollTop += active.top - bounds.top
+    else if (active.bottom > bounds.bottom) directory.scrollTop += active.bottom - bounds.bottom
+  }, [activeId])
+
   function toggleRead(entryId: string) {
     if (!topic) return
     try { setReading(setTopicRead(topic.id, entryId, !reading.includes(entryId))); setMessage(null) }
@@ -111,14 +136,21 @@ function TopicView({ id, topic }: { id?: string; topic?: Topic }) {
   if (id && !topic) return <Shell active='topics'><Main className='container explore-main'><Heading className='page-title serif'>暂未找到这篇专题</Heading><Button className='text-link' href='/topics/' onClick={() => openPage('topics')}>浏览全部人物专题</Button></Main></Shell>
   return <Shell active='topics'><Main className={`container topics-main ${topic ? 'topic-reader' : 'topic-index-page'}`} ref={root}>
     {!topic ? <>
-      <View className='topic-index-heading'><Heading className='page-title serif'>人物专题</Heading><Paragraph>从一个主题出发，读懂人物与时代。</Paragraph></View>
-      <FeaturedTopic />
+      <View className='topic-index-heading'>
+        {process.env.TARO_ENV === 'h5' && <ScrollLandscape province='安徽' />}
+        <Heading className='page-title serif'>人物专题</Heading>
+        <Paragraph>从一个主题出发，读懂人物与时代。</Paragraph>
+      </View>
+      <View className='topic-cover'><Bookplate /><FeaturedTopic /></View>
       <Heading2 className='topic-shelf-title serif'>更多专题</Heading2>
       <View className='topic-shelf'><TopicLinks items={topics.filter(item => item !== featuredTopic)} /></View>
     </> : <>
-      <Button className='text-link topic-back' href='/topics/' onClick={() => openPage('topics')}><Icon name='back' />人物专题</Button>
       <View className='topic-heading'>
-        <Text className='scope-note'>{topic.entries.length}位人物 · 约{topic.readMinutes}分钟</Text>
+        <Bookplate />
+        <View className='topic-heading-nav'>
+          <Button className='text-link topic-back' href='/topics/' onClick={() => openPage('topics')}><Icon name='back' />人物专题</Button>
+          <Text className='scope-note'>{topic.entries.length}位人物 · 约{topic.readMinutes}分钟</Text>
+        </View>
         <Heading className='page-title serif'>{topic.title}</Heading>
         <Paragraph className='topic-intro'>{topic.subtitle}</Paragraph>
         {reading.length > 0 && <Button className='text-link topic-resume' href={`${topicPath(topic.id)}#topic-entry-${(nextUnread || topic.entries[0]).id}`} aria-label={nextUnread ? `从未标记的章节继续阅读：${nextUnread.name}` : '从第一位人物重新阅读'} onClick={() => jump((nextUnread || topic.entries[0]).id)}>{nextUnread ? `继续阅读：${nextUnread.name}` : '从头重读'}<Icon name='arrow' /></Button>}
@@ -136,13 +168,15 @@ function TopicView({ id, topic }: { id?: string; topic?: Topic }) {
           </Button>
           <View className='topic-directory-panel' id='topic-directory-panel'>
             <Paragraph className='topic-progress' aria-live='polite'>已标记读过 {reading.length} / {topic.entries.length} 节</Paragraph>
-            <View className='topic-directory-names'>{topic.entries.map(entry => <Button key={entry.id} className={`topic-directory-link ${activeId === entry.id ? 'is-current' : ''}`} href={`${topicPath(topic.id)}#topic-entry-${entry.id}`} onClick={() => jump(entry.id)} aria-current={activeId === entry.id ? 'location' : undefined} aria-label={`${entry.name}${reading.includes(entry.id) ? '，已标记读过' : ''}`}><Text>{entry.name}</Text>{reading.includes(entry.id) && <Icon name='check' />}</Button>)}</View>
+            <View className='topic-directory-names'>{entries.map(({ entry, archive }) => <Button key={entry.id} className={`topic-directory-link ${activeId === entry.id ? 'is-current' : ''}`} href={`${topicPath(topic.id)}#topic-entry-${entry.id}`} onClick={() => jump(entry.id)} aria-current={activeId === entry.id ? 'location' : undefined} aria-label={`${entry.name}${reading.includes(entry.id) ? '，已标记读过' : ''}`}>
+              {process.env.TARO_ENV === 'h5' && archive && <Portrait className='topic-directory-photo' src={archive.portrait} name={archive.name} />}
+              <Text>{entry.name}</Text>{reading.includes(entry.id) && <Icon name='check' />}
+            </Button>)}</View>
             <Disclosure className='topic-reading-records'><Summary className='topic-sources-toggle'>阅读记录<Icon name='down' /></Summary><Box className='topic-record-content'><Paragraph className='scope-note'>已读由你标记，仅保存在当前设备。继续阅读会打开第一个未标记的章节。</Paragraph>{reading.length > 0 && <Button className='text-link topic-reset' onClick={() => { try { resetTopicReading(topic.id); setReading([]); setMessage(null) } catch { setMessage({ area: 'directory', text: '暂时无法清除已读标记，请稍后重试。' }) } }}>清除本专题已读标记</Button>}{message?.area === 'directory' && <Paragraph role='alert' className='topic-message'>{message.text}</Paragraph>}</Box></Disclosure>
           </View>
         </Nav>
         <View className='topic-article'>
-          {topic.entries.map(entry => {
-            const archive = people.find(person => person.id === entry.archiveId)
+          {entries.map(({ entry, archive }) => {
             const references = new Map<string, number[]>()
             entry.paragraphs.forEach((paragraph, index) => paragraph.sourceUrls.forEach(url => references.set(url, [...(references.get(url) || []), index + 1])))
             return <Box className='topic-entry' key={`${topic.id}-${entry.id}`}>
@@ -181,6 +215,7 @@ function TopicView({ id, topic }: { id?: string; topic?: Topic }) {
           <View className='topic-colophon'>
             <Disclosure className='topic-about'><Summary className='topic-sources-toggle'>专题说明<Icon name='down' /></Summary><Box className='topic-about-content'><Paragraph>{topic.intro}</Paragraph>{topic.scopeNote && <Paragraph>{topic.scopeNote}</Paragraph>}<Paragraph className='scope-note'>内容更新于{topic.updatedAt}。</Paragraph></Box></Disclosure>
             {mail && <Link className='text-link topic-feedback-link' href={mail}>反馈这篇专题<Icon name='external' /></Link>}
+            {topic.id === 'marshals' && process.env.TARO_ENV === 'h5' && <Button className='text-link topic-atlas-link' href='/topics/atlas/' onClick={() => openPage('atlas')}>时空导览<Icon name='pin' /></Button>}
           </View>
         </View>
       </View>

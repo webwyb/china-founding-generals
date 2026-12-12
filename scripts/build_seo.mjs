@@ -22,7 +22,7 @@ function head(data) {
     `<script id="page-structured-data" type="application/ld+json">${serializeStructuredData(data.structuredData)}</script>`
 }
 for(const directory of ['people','generals','about','card','topics']) await rm(resolve(output,directory),{recursive:true,force:true})
-const pages=[['index','/'],['explore','/generals/'],['directory','/people/'],['about','/about/'],['card','/card/'],['topics','/topics/'],...topics.map(topic=>['topics',topicPath(topic.id),undefined,topic]),...people.map(person=>['person',`/people/${person.id}/`,person])]
+const pages=[['index','/'],['explore','/generals/'],['directory','/people/'],['about','/about/'],['card','/card/'],['topics','/topics/'],['atlas','/topics/atlas/'],...topics.map(topic=>['topics',topicPath(topic.id),undefined,topic]),...people.map(person=>['person',`/people/${person.id}/`,person])]
 const sitemap=[]
 let totalBytes=0
 for(const [page,path,person,topic] of pages){
